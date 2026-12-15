@@ -28,7 +28,7 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings/edugame-kit/.github/workflows/game.yml@v0.6.0
+    uses: togetherings-org/edugame-kit/.github/workflows/game.yml@v0.6.0
     with:
       folder: game
       tests: node --test tests/*.test.js
@@ -48,8 +48,8 @@ jobs:
       - name: Install the kit, Edugame Hub and a browser
         run: |
           KIT_REF="$(grep -o 'game.yml@v[0-9.]*' .github/workflows/build.yml | head -1 | cut -d@ -f2)"
-          pip install playwright "edugame-kit @ git+https://github.com/togetherings/edugame-kit@$KIT_REF" \
-            "edugame-hub @ git+https://github.com/togetherings/edugame-hub@main"
+          pip install playwright "edugame-kit @ git+https://github.com/togetherings-org/edugame-kit@$KIT_REF" \
+            "edugame-hub @ git+https://github.com/togetherings-org/edugame-hub@main"
           python -m playwright install --with-deps chromium
       - name: Play Sparkle on the games page
         run: python tests/games_page_test.py --screenshots games-page-screenshots
