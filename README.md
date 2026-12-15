@@ -7,15 +7,15 @@ guess lights up its letters:
 - **Yellow**: the letter is in the word, but in a different spot.
 - **Grey**: the letter is not in the word (or not again).
 
-The green and yellow are the ones [SINGE](https://github.com/togetherings/singe) uses for right answers (from the
+The green and yellow are the ones [SINGE](https://github.com/togetherings-org/singe) uses for right answers (from the
 Okabe-Ito palette), and they're easy to tell apart for people with the common kinds of colour blindness.
 
-Sparkle is a Scored Game made with [Edugame Kit](https://github.com/togetherings/edugame-kit), so the
+Sparkle is a Scored Game made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit), so the
 same zip works as a Kolibri HTML5 app, a SCORM 1.2 package for Moodle and other learning systems,
-and a RACHEL module. On [Edugame Hub](https://github.com/togetherings/edugame-hub) (in Kolibri, or on
+and a RACHEL module. On [Edugame Hub](https://github.com/togetherings-org/edugame-hub) (in Kolibri, or on
 its own) it also gets scoreboards, challenges and coach settings.
 
-**Play it in your browser:** https://togetherings.github.io/sparkle/ (results stay in your browser).
+**Play it in your browser:** https://faya.togetherings.org/sparkle/ (results stay in your browser).
 
 ## How it works
 
@@ -84,7 +84,7 @@ other languages (see `tools/words/`).
 ## Making the game zip
 
 ```bash
-pip install "edugame-kit @ git+https://github.com/togetherings/edugame-kit"
+pip install "edugame-kit @ git+https://github.com/togetherings-org/edugame-kit"
 edugame check game
 edugame build game          # dist/sparkle-<version>.zip
 edugame preview game        # the kit's test page, to play it as Kolibri Learn or Moodle would
