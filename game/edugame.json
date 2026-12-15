@@ -113,5 +113,6 @@
   "authors": [
     "Togetherings"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "catalogue": {"category": "game", "kolibri": {"categories": ["reading_and_writing"], "activities": ["practice"]}, "players": "solo", "try_next": ["talking-pages", "wiki-blaze"]}
 }

@@ -29,6 +29,8 @@
   Games 0.2.0 (Saved, Scored and Server Games), which replace Free-play Games.
 - GitHub: the kit's Build and Pages workflows, at a kit release, with Dependabot; browser tests on
   the kit's test page and on the Edugame Hub games page, and a real-Kolibri test.
+- Edugame Kit 0.6.5 (was 0.6.0): panels that leave the page when they close, the kit's fixes, and its addresses after the move to togetherings-org.
+- Edugame Kit 0.6.6 (its games page check now opens the game a second time for real). ACCESSIBILITY.md says what Sparkle does so that everyone can play it, and its known gaps. For the website: a `catalogue` section in edugame.json (a game) and a `subtitle` word.
 
 ## 0.1.0
 

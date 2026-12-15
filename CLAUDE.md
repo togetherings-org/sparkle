@@ -22,8 +22,13 @@
   Sparkle saves after every guess (Kolibri Learn drops saves made as the learner leaves).
 - Changing how daily words are picked (logic.dailyWord) or the answer order changes every
   learner's word for the day; only do it in a new version, and say so in the CHANGELOG.
-- Bump `version` in game/edugame.json and add a CHANGELOG entry before a release.
+- **The version (in `game/edugame.json`) changes only in the first pull request after a release is published** (check
+  the latest release first), never again before the next release: a significant update bumps the minor number, a
+  smaller one only the patch; later pull requests add to that version's CHANGELOG section.
 - Tests: `node --test tests/*.test.js`, `python3 tests/browser_test.py` (the kit's test page),
   `python3 tests/games_page_test.py` (needs edugame-hub), `edugame kolibri-test game` (a real
   Kolibri; CI runs it in the Kit job).
 - Writing style for anything users see: plain words, sentence case, active voice.
+- **ACCESSIBILITY.md** says what the game does for the keyboard, screen readers, colour, text size, motion, and
+  touch, and its known gaps. Keep it true: when a change adds or breaks one of these, update it in the same
+  pull request.

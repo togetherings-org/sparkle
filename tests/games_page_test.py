@@ -117,121 +117,133 @@ def main():
         page.on("pageerror", lambda e: errors.append("page: %s" % e))
         page.on("console", lambda m: m.type == "error" and errors.append("console: %s" % m.text))
 
-        # Amina: the games page lists Sparkle
-        page.goto(base + "?as=amina")
-        page.locator(".game", has_text="Sparkle").wait_for()
-        page.goto(base + GAME)
-        frame = page.frame_locator("iframe.game-frame")
-        frame.locator("#btn-daily:not([disabled])").wait_for()
-        shot(page, "1-home.png")
+        try:
+            # Amina: the games page lists Sparkle
+            page.goto(base + "?as=amina")
+            page.locator(".game", has_text="Sparkle").wait_for()
+            page.goto(base + GAME)
+            frame = page.frame_locator("iframe.game-frame")
+            frame.locator("#btn-daily:not([disabled])").wait_for()
+            shot(page, "1-home.png")
 
-        # Today's word: one wrong guess (typed on a real keyboard), then the answer
-        frame.locator("#btn-daily").click()
-        frame.locator("#play:not([hidden])").wait_for()
-        secret = saved_word(page)
-        assert len(secret) == 5, secret
-        miss = wrong_words(secret, 1)[0]
-        game_frame(page).locator("body").press_sequentially(miss)
-        game_frame(page).locator("body").press("Enter")
-        revealed(page, frame, 0)
-        # A made-up word is refused and doesn't use a guess
-        type_word(frame, "zzzzz")
-        frame.locator("#toast:has-text('word list')").wait_for()
-        for _ in range(5):
-            frame.locator(".key[data-key='Backspace']").click()
-        shot(page, "2-playing.png")
-        type_word(frame, secret)
-        frame.locator("#result:not([hidden])").wait_for(timeout=10000)
-        frame.locator("#result-standing:has-text('number 1')").wait_for(timeout=10000)
-        assert "+7 points" in frame.locator("#result-points").inner_text(), frame.locator("#result-points").inner_text()
-        shot(page, "3-solved.png")
+            # Today's word: one wrong guess (typed on a real keyboard), then the answer
+            frame.locator("#btn-daily").click()
+            frame.locator("#play:not([hidden])").wait_for()
+            secret = saved_word(page)
+            assert len(secret) == 5, secret
+            miss = wrong_words(secret, 1)[0]
+            game_frame(page).locator("body").press_sequentially(miss)
+            game_frame(page).locator("body").press("Enter")
+            revealed(page, frame, 0)
+            # A made-up word is refused and doesn't use a guess
+            type_word(frame, "zzzzz")
+            frame.locator("#toast:has-text('word list')").wait_for()
+            for _ in range(5):
+                frame.locator(".key[data-key='Backspace']").click()
+            shot(page, "2-playing.png")
+            type_word(frame, secret)
+            frame.locator("#result:not([hidden])").wait_for(timeout=10000)
+            frame.locator("#result-standing:has-text('number 1')").wait_for(timeout=10000)
+            assert "+7 points" in frame.locator("#result-points").inner_text(), frame.locator("#result-points").inner_text()
+            shot(page, "3-solved.png")
 
-        # Back home: today's word is done, stats and scoreboard show 7 points
-        frame.locator("#btn-home").click()
-        frame.locator("#btn-daily[disabled]").wait_for()
-        assert frame.locator("#st-points").inner_text() == "7"
-        frame.locator("#board tbody tr.me").wait_for()
-        assert "7" in frame.locator("#board tbody tr.me").inner_text()
+            # Back home: today's word is done, stats and scoreboard show 7 points
+            frame.locator("#btn-home").click()
+            frame.locator("#btn-daily[disabled]").wait_for()
+            assert frame.locator("#st-points").inner_text() == "7"
+            frame.locator("#board tbody tr.me").wait_for()
+            assert "7" in frame.locator("#board tbody tr.me").inner_text()
 
-        # Practice: lose a word on purpose; it doesn't change the points
-        frame.locator("#btn-practice").click()
-        frame.locator("#mode:has-text('Practice')").wait_for()
-        for i, w in enumerate(wrong_words("", 6)):
-            type_word(frame, w)
-            revealed(page, frame, i)
-        frame.locator("#result:not([hidden])").wait_for(timeout=10000)
-        assert "don't count" in frame.locator("#result-points").inner_text()
-        frame.locator("#btn-home").click()
-        frame.locator("#home:not([hidden])").wait_for()
-        assert frame.locator("#st-points").inner_text() == "7"
+            # Practice: lose a word on purpose; it doesn't change the points
+            frame.locator("#btn-practice").click()
+            frame.locator("#mode:has-text('Practice')").wait_for()
+            for i, w in enumerate(wrong_words("", 6)):
+                type_word(frame, w)
+                revealed(page, frame, i)
+            frame.locator("#result:not([hidden])").wait_for(timeout=10000)
+            assert "don't count" in frame.locator("#result-points").inner_text()
+            frame.locator("#btn-home").click()
+            frame.locator("#home:not([hidden])").wait_for()
+            assert frame.locator("#st-points").inner_text() == "7"
 
-        # French: its own daily word and its own scoreboard, which starts empty
-        choose_language(frame, "fr")
-        frame.locator("#btn-daily:has-text('Jouer le mot du jour'):not([disabled])").wait_for()
-        assert frame.locator("#st-points").inner_text() == "0"
-        page.wait_for_timeout(500)
-        assert frame.locator("#board-wrap").is_hidden(), "nobody is on the French scoreboard yet"
-        frame.locator("#btn-daily").click()
-        frame.locator("#play:not([hidden])").wait_for()
-        mot = saved_word(page, "fr")
-        type_word(frame, wrong_words(mot, 1, ("chats", "porte", "livre"))[0])
-        revealed(page, frame, 0)
-        type_word(frame, mot)
-        frame.locator("#result:not([hidden])").wait_for(timeout=10000)
-        frame.locator("#result-standing:has-text('numéro 1 sur 1')").wait_for(timeout=10000)
-        frame.locator("#btn-home").click()
-        frame.locator("#board tbody tr.me").wait_for()
-        assert "Mots en français" in frame.locator("#board-title").inner_text()
-        assert frame.locator("#st-points").inner_text() == "7"
-        shot(page, "3b-french.png")
-        choose_language(frame, "en")
-        frame.locator("#btn-daily[disabled]:has-text('Done for today')").wait_for()
-        assert frame.locator("#st-points").inner_text() == "7", "English points stay their own"
+            # French: its own daily word and its own scoreboard, which starts empty
+            choose_language(frame, "fr")
+            frame.locator("#btn-daily:has-text('Jouer le mot du jour'):not([disabled])").wait_for()
+            assert frame.locator("#st-points").inner_text() == "0"
+            page.wait_for_timeout(500)
+            assert frame.locator("#board-wrap").is_hidden(), "nobody is on the French scoreboard yet"
+            frame.locator("#btn-daily").click()
+            frame.locator("#play:not([hidden])").wait_for()
+            mot = saved_word(page, "fr")
+            type_word(frame, wrong_words(mot, 1, ("chats", "porte", "livre"))[0])
+            revealed(page, frame, 0)
+            type_word(frame, mot)
+            frame.locator("#result:not([hidden])").wait_for(timeout=10000)
+            frame.locator("#result-standing:has-text('numéro 1 sur 1')").wait_for(timeout=10000)
+            frame.locator("#btn-home").click()
+            frame.locator("#board tbody tr.me").wait_for()
+            assert "Mots en français" in frame.locator("#board-title").inner_text()
+            assert frame.locator("#st-points").inner_text() == "7"
+            shot(page, "3b-french.png")
+            choose_language(frame, "en")
+            frame.locator("#btn-daily[disabled]:has-text('Done for today')").wait_for()
+            assert frame.locator("#st-points").inner_text() == "7", "English points stay their own"
 
-        # Ben: his own word; he leaves after one guess and comes back to it
-        page.goto(base + "?as=ben")
-        page.goto(base + GAME)
-        frame = page.frame_locator("iframe.game-frame")
-        frame.locator("#btn-daily:not([disabled])").click()
-        frame.locator("#play:not([hidden])").wait_for()
-        ben_secret = saved_word(page)
-        assert ben_secret != secret, "each learner gets their own word"
-        type_word(frame, wrong_words(ben_secret, 1)[0])
-        revealed(page, frame, 0)
-        page.wait_for_timeout(400)  # let the saved data reach the server
-        page.reload()
-        frame = page.frame_locator("iframe.game-frame")
-        frame.locator("#btn-daily:has-text('Continue')").click()
-        revealed(page, frame, 0)  # the guess he made before leaving is still there
-        type_word(frame, ben_secret)
-        frame.locator("#result:not([hidden])").wait_for(timeout=10000)
-        assert "+7 points" in frame.locator("#result-points").inner_text()
-        frame.locator("#btn-home").click()
-        frame.locator("#board tbody tr").nth(1).wait_for()
-        rows = frame.locator("#board tbody tr").all_inner_texts()
-        assert len(rows) == 2, rows
-        shot(page, "4-scoreboard.png")
-        # The French scoreboard has only Amina: Ben's English points aren't on it.
-        choose_language(frame, "fr")
-        frame.locator("#board-title:has-text('Mots en français')").wait_for()
-        rows = frame.locator("#board tbody tr").all_inner_texts()
-        assert len(rows) == 1 and frame.locator("#board tbody tr.me").count() == 0, rows
-        choose_language(frame, "en")
-        frame.locator("#btn-daily[disabled]").wait_for()
+            # Ben: his own word; he leaves after one guess and comes back to it
+            page.goto(base + "?as=ben")
+            page.goto(base + GAME)
+            frame = page.frame_locator("iframe.game-frame")
+            frame.locator("#btn-daily:not([disabled])").click()
+            frame.locator("#play:not([hidden])").wait_for()
+            ben_secret = saved_word(page)
+            assert ben_secret != secret, "each learner gets their own word"
+            type_word(frame, wrong_words(ben_secret, 1)[0])
+            revealed(page, frame, 0)
+            page.wait_for_timeout(400)  # let the saved data reach the server
+            page.reload()
+            frame = page.frame_locator("iframe.game-frame")
+            frame.locator("#btn-daily:has-text('Continue')").click()
+            revealed(page, frame, 0)  # the guess he made before leaving is still there
+            type_word(frame, ben_secret)
+            frame.locator("#result:not([hidden])").wait_for(timeout=10000)
+            assert "+7 points" in frame.locator("#result-points").inner_text()
+            frame.locator("#btn-home").click()
+            frame.locator("#board tbody tr").nth(1).wait_for()
+            rows = frame.locator("#board tbody tr").all_inner_texts()
+            assert len(rows) == 2, rows
+            shot(page, "4-scoreboard.png")
+            # The French scoreboard has only Amina: Ben's English points aren't on it.
+            choose_language(frame, "fr")
+            frame.locator("#board-title:has-text('Mots en français')").wait_for()
+            rows = frame.locator("#board tbody tr").all_inner_texts()
+            assert len(rows) == 1 and frame.locator("#board tbody tr.me").count() == 0, rows
+            choose_language(frame, "en")
+            frame.locator("#btn-daily[disabled]").wait_for()
 
-        # Phone-sized screen
-        page.set_viewport_size({"width": 390, "height": 760})
-        frame.locator("#btn-practice").click()
-        frame.locator("#play:not([hidden])").wait_for()
-        # The preview server's own bar sits over the bottom of the page; real
-        # Kolibri doesn't have it, so hide it and tap every key on screen.
-        page.evaluate("""() => { for (const el of document.querySelectorAll('body *')) {
-            if (getComputedStyle(el).position === 'fixed' && el.textContent.includes('Preview server')) el.style.display = 'none'; } }""")
-        type_word(frame, wrong_words("", 1)[0])
-        revealed(page, frame, 0)
-        for ch in "pl":
-            frame.locator(".key[data-key='%s']" % ch).click()
-        shot(page, "5-phone.png")
+            # Phone-sized screen
+            page.set_viewport_size({"width": 390, "height": 760})
+            frame.locator("#btn-practice").click()
+            frame.locator("#play:not([hidden])").wait_for()
+            # The preview server's own bar sits over the bottom of the page; real
+            # Kolibri doesn't have it, so hide it and tap every key on screen.
+            page.evaluate("""() => { for (const el of document.querySelectorAll('body *')) {
+                if (getComputedStyle(el).position === 'fixed' && el.textContent.includes('Preview server')) el.style.display = 'none'; } }""")
+            type_word(frame, wrong_words("", 1)[0])
+            revealed(page, frame, 0)
+            for ch in "pl":
+                frame.locator(".key[data-key='%s']" % ch).click()
+            shot(page, "5-phone.png")
+        except Exception:
+            # Say what the page showed, so a failure on GitHub can be understood without the screenshots.
+            print("FAILED at", page.url, "| errors:", errors)
+            for f in page.frames:
+                try:
+                    print("  frame", f.url[:90], "|", f.evaluate("() => { var b = document.getElementById('btn-daily');"
+                          " return b ? b.outerHTML.slice(0, 200) + ' | ' + document.body.innerText.slice(0, 300) : document.body.innerText.slice(0, 300); }"))
+                except Exception as e:
+                    print("  frame", f.url[:90], "| (couldn't read it: %s)" % e)
+            shot(page, "failed.png")
+            raise
         browser.close()
 
     if errors:
