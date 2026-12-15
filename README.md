@@ -81,6 +81,11 @@ In both languages the secret words leave out swear words, slurs, and words about
 violence, alcohol, drugs, religion and politics, as well as insults, slang, names and words from
 other languages (see `tools/words/`).
 
+## Accessibility
+
+[ACCESSIBILITY.md](ACCESSIBILITY.md) says what it does so that everyone can play it (the keyboard, screen
+readers, colour, text size, motion, and touch), and what it doesn't do yet.
+
 ## Making the game zip
 
 ```bash

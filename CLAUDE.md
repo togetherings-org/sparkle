@@ -29,3 +29,6 @@
   `python3 tests/games_page_test.py` (needs edugame-hub), `edugame kolibri-test game` (a real
   Kolibri; CI runs it in the Kit job).
 - Writing style for anything users see: plain words, sentence case, active voice.
+- **ACCESSIBILITY.md** says what the game does for the keyboard, screen readers, colour, text size, motion, and
+  touch, and its known gaps. Keep it true: when a change adds or breaks one of these, update it in the same
+  pull request.
