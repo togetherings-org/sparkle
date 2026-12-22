@@ -102,10 +102,10 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .board tr.me td { font-weight: 700; background: rgba(245, 183, 0, .15); }
 
 /* Playing */
-#play { display: flex; flex-direction: column; min-height: calc(100vh - 2rem); position: relative; }
-.play-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.play-top .back { min-height: 2.4rem; padding: .3rem .8rem; }
-.mode { margin: 0; text-align: center; font-weight: 600; color: var(--muted); font-size: .95rem; }
+/* The kit's header is above (about 3.5rem): the board and keyboard fill the rest of the screen */
+#play { display: flex; flex-direction: column; min-height: calc(100vh - 5.5rem); position: relative; }
+/* "Today's word" or "Practice", centred just above the grid */
+.mode { margin: .1rem 0 .5rem; text-align: center; font-weight: 600; color: var(--muted); font-size: .95rem; }
 .mode.scored { color: var(--ink); }
 .grid {
   display: grid; gap: .35rem; margin: .8rem auto .4rem; width: 100%;
@@ -161,6 +161,9 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* How to play */
 .legend { list-style: none; padding: 0; }
+/* Download and the kit's footer, at the bottom of the home screen */
+.home-get, .home-footer { padding: 0; }
+.home-footer { color: var(--muted); margin-top: 1.5rem; }
 .legend li { display: flex; align-items: center; gap: .7rem; margin: .5rem 0; }
 .legend .t { flex: none; }
 

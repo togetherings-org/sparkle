@@ -10,8 +10,7 @@
   "icon": "icon.svg",
   "color": "#007A58",
   "options": {
-    "theme": "auto",
-    "header": false
+    "theme": "auto"
   },
   "content": [
     "words"

@@ -50,8 +50,11 @@
   function placeKey() { return L.placeKey(app.scope, app.lang); }
 
   function show(id) {
-    ["home", "play", "help"].forEach(function (s) { $(s).hidden = s !== id; });
-    if (id !== "help") app.lastScreen = id;
+    ["home", "play"].forEach(function (s) { $(s).hidden = s !== id; });
+    app.lastScreen = id;
+    // Back, in the kit's header, while a word is played: home again (a daily word in progress is kept, its
+    // guesses are saved, and it can be continued)
+    E.setBack(id === "play" ? { label: "back", run: goHome } : null);
     window.scrollTo(0, 0);
   }
 
@@ -123,16 +126,37 @@
     $("where").hidden = !bits.length;
   }
 
-  function renderHelp() {
-    $("help-goal").textContent = t("help.goal", { length: app.settings.length, guesses: app.settings.guesses });
-    $("help-points").textContent = t("help.points", { max: L.maxPoints(app.settings.guesses) });
-    $("help-accents").hidden = !t("help.accents");
+  /** How to play, in the kit's panel (? in the header): the goal, the three clue colours with an example letter
+   *  each, the points and the rest, in the learner's language and for this place's settings. */
+  function fillHowToPlay(box) {
+    function p(text) { var el = document.createElement("p"); el.textContent = text; box.appendChild(el); return el; }
+    p(t("help.goal", { length: app.settings.length, guesses: app.settings.guesses }));
+    p(t("help.type"));
+    var ul = document.createElement("ul");
+    ul.className = "legend";
+    [["hit", "S", "help.hit"], ["near", "P", "help.near"], ["miss", "R", "help.miss"]].forEach(function (c) {
+      var li = document.createElement("li"), tile = document.createElement("span"), what = document.createElement("span");
+      tile.className = "t " + c[0];
+      tile.textContent = c[1];
+      tile.setAttribute("aria-hidden", "true");
+      what.textContent = t(c[2]);
+      li.appendChild(tile);
+      li.appendChild(what);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    if (t("help.accents")) p(t("help.accents"));
+    var h = document.createElement("h3");
+    h.textContent = t("help.points_title");
+    box.appendChild(h);
+    p(t("help.points", { max: L.maxPoints(app.settings.guesses) }));
+    p(t("help.languages"));
+    if (app.settings.practice !== false) p(t("help.practice"));
   }
 
   function renderHome() {
     renderLogo();
     renderWhere();
-    renderHelp();
     var key = placeKey();
     var rec = app.save.w[key];
     var btn = $("btn-daily");
@@ -153,7 +177,7 @@
       btn.textContent = t("daily.play");
     }
     $("practice-card").hidden = app.settings.practice === false;
-    $("btn-exit").hidden = !(app.info && app.info.canExit);
+    $("exit-actions").hidden = !(app.info && app.info.canExit);
 
     var st = L.stats(app.save, key, app.today);
     $("st-points").textContent = E.number(st.points);
@@ -559,13 +583,8 @@
   $("btn-practice").addEventListener("click", startPractice);
   $("btn-more").addEventListener("click", startPractice);
   $("btn-home").addEventListener("click", goHome);
-  // A daily word in progress is kept (its guesses are saved) and can be continued.
-  $("btn-back").addEventListener("click", goHome);
   $("btn-exit").addEventListener("click", function () { E.exit(); });
-  function openHelp() { show("help"); }
-  $("btn-help").addEventListener("click", openHelp);
-  $("btn-help2").addEventListener("click", openHelp);
-  $("btn-help-done").addEventListener("click", function () { show(app.lastScreen); });
+  E.addHowToPlay(fillHowToPlay);
 
   E.on("timeup", function () {
     if (!game || game.mode !== "daily" || game.over) return;
@@ -586,7 +605,7 @@
   E.on("languagechange", function (e) {
     app.lang = e.language;
     if (game) game = null;
-    show($("help").hidden ? "home" : "help");
+    show("home");
     renderHome();
     loadWords(app.lang).then(renderHome).catch(function (err) { setError(err.message); });
   });

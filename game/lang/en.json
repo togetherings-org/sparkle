@@ -47,8 +47,6 @@
   "board.name": "Name",
   "board.you": "{name} (you)",
 
-  "how_to_play": "How to play",
-  "options": "Options",
   "back_to_games": "Back to games",
   "back": "Back",
   "back_label": "Back to the start",
@@ -95,6 +93,5 @@
   "help.points_title": "Points",
   "help.points": "Today's word counts on the scoreboard. You get 1 point for playing, and when you solve it, 3 points plus 1 more for every guess you didn't need. Solving in one guess earns {max} points. Points add up day after day, so playing every day matters most.",
   "help.languages": "Each language has its own daily word and its own scoreboard. Change the language in Options.",
-  "help.practice": "Practice words never count, so try as many as you like.",
-  "help.done": "Got it"
+  "help.practice": "Practice words never count, so try as many as you like."
 }

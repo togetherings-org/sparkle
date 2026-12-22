@@ -65,7 +65,7 @@ def saved_word(page, lang="en"):
 
 
 def choose_language(frame, code):
-    frame.locator("#btn-options").click()
+    frame.locator(".eg-options-button").click()
     frame.locator("input[name=eg-language][value=%s]" % code).check()
     frame.locator(".eg-primary").click()
 

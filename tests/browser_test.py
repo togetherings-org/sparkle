@@ -12,6 +12,8 @@ Kolibri Learn runs the game. It checks that:
   * French, chosen in Options, has its own daily word, AZERTY keyboard, stats and scoreboard ("fr"),
     takes accented letters typed on a keyboard, and shows the word with its accents at the end;
   * practice words don't count, and the keyboard fits a phone;
+  * the kit's header has How to play (the rules, with an example tile for each clue colour), About and Options, and
+    Back while a word is played; on a phone the header, grid and keyboard fit, in both themes and every text size;
   * the page shows no errors.
 """
 import argparse
@@ -114,9 +116,24 @@ def main():
             page = new_page()
             frame = open_game(page)
             assert frame.locator("#logo .t").count() == 7
+            # The kit's header: the icon and name, then How to play, About and Options; no Back on the home screen
+            assert frame.locator(".eg-header .eg-icon").count() == 1
+            assert [b.get_attribute("aria-label") for b in frame.locator(".eg-header .eg-buttons button").all()] == \
+                ["How to play", "About", "Options"]
+            assert frame.locator(".eg-back").count() == 0
+            assert frame.locator("#home .eg-footer").inner_text().startswith("Made with Edugame Kit.")
             shot(page, "1-home.png")
+            # How to play: the rules, with an example tile for each clue colour
+            frame.locator(".eg-how-button").click()
+            how = frame.locator(".eg-how .eg-card")
+            how.wait_for()
+            assert how.locator(".legend .t").all_inner_texts() == ["S", "P", "R"]
+            shot(page, "1-how-to-play.png")
+            frame.locator(".eg-keys-close").click()
             frame.locator("#btn-daily").click()
             frame.locator("#play:not([hidden])").wait_for()
+            assert frame.locator(".eg-header > .eg-back").inner_text() == "Back"   # Back while a word is played
+            assert frame.locator("#home .eg-footer").is_hidden()                    # no footer under the board
             word = secret(page, "en")
             assert len(word) == 5, word
             assert frame.locator(".krow").first.locator(".key").first.get_attribute("data-key") == "q", "QWERTY in English"
@@ -150,7 +167,7 @@ def main():
             assert "7 points" in frame.locator("#daily-text").inner_text()
 
             # 4. French, chosen in Options: its own word, keyboard, stats and scoreboard
-            frame.locator("#btn-options").click()
+            frame.locator(".eg-options-button").click()
             frame.locator("input[name=eg-language][value=fr]").check()
             frame.locator(".eg-primary").click()
             frame.locator("#btn-daily:has-text('Jouer le mot du jour'):not([disabled])").wait_for()
@@ -188,9 +205,31 @@ def main():
             box = frame.locator(".krow").nth(1).bounding_box()
             assert box and box["width"] <= 390, box
             shot(page, "6-phone-practice-fr.png")
-            frame.locator("#btn-back").click()
+            frame.locator(".eg-back").click()
             frame.locator("#home:not([hidden])").wait_for()
+            assert frame.locator(".eg-back").count() == 0
             assert frame.locator("#st-points").inner_text() == "7"
+
+            # 6. On a phone, opened on its own (as on the website): the kit's header, the grid and the keyboard fit
+            # the screen without scrolling, in both themes; nothing is wider than the screen at any text size; Back
+            # goes home, where Download and the footer are
+            for scheme in ("light", "dark"):
+                for size in ("normal", "larger", "largest"):
+                    phone = new_page(390, 760, color_scheme=scheme, is_mobile=True)
+                    phone.add_init_script("localStorage.setItem('edugame:org.togetherings.sparkle:text-size', '%s')" % size)
+                    phone.goto(base + "game/")
+                    phone.locator("#btn-practice:not([disabled])").click()
+                    phone.locator("#play:not([hidden])").wait_for()
+                    last = phone.locator(".krow").last.bounding_box()
+                    if size == "normal":
+                        assert last["y"] + last["height"] <= 760, (scheme, size, last)
+                    assert phone.evaluate("document.documentElement.scrollWidth") <= 390, (scheme, size)
+                    shot(phone, "8-phone-%s-%s.png" % (scheme, size))
+                    phone.locator(".eg-back").click()
+                    phone.locator("#home:not([hidden])").wait_for()
+                    if size == "normal":
+                        shot(phone, "8-phone-home-%s.png" % scheme)
+                    phone.close()
             browser.close()
     finally:
         proc.kill()

@@ -7,7 +7,9 @@ we'd like to fix it.
 ## From Edugame Kit
 
 - **Light, dark, and automatic themes**, **text size** (Normal, Larger, and Largest), and **the player's language**,
-  in Options (Sparkle's own Options button opens the kit's panel).
+  in Options (⚙ in the kit's header).
+- **The kit's header:** How to play (?, or the `?` key: the rules, with an example tile for each clue colour), About
+  and Options, each with a name for screen readers, and Back while a word is played.
 - **High contrast** on the kit's panels, in both themes, and panels that keep the keyboard inside while they're
   open (Escape closes them).
 
@@ -25,7 +27,6 @@ we'd like to fix it.
 ## Known gaps
 
 - **Screen readers:** the clues aren't read out (no `EduGame.say` yet), so a guess's result can only be seen.
-- **No list of keys** and no About panel: Sparkle turns the kit's header off (`"header": false`).
 
 ## Not checked yet
 
