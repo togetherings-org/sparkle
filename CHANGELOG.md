@@ -2,9 +2,9 @@
 
 ## Unreleased (0.2.0)
 
-- **Used letters stand out on the keyboard:** keys not tried yet are raised and filled, and a letter that isn't in the
-  word lies flat and faded (no fill, a dashed edge, a softer letter), in the light and dark themes. Before, the two
-  were nearly the same grey in the dark theme.
+- **Guessed letters stand out on the keyboard:** every guessed letter (green, yellow or grey) is a filled key,
+  raised, with a solid edge; letters not guessed yet have no fill, a solid edge and lie flat. Before, the two were
+  nearly the same grey in the dark theme. The keys' grey is a little lighter in the dark theme, so it shows on the page.
 - The README and the colour notes call Singe Maps by its new name (togetherings-org/plans#19).
 - The icon's dark square has a lighter edge, so it shows on dark pages (Edugame Kit's docs/ICONS.md).
 - **About** (ⓘ in the header) explains the game and credits the word lists.

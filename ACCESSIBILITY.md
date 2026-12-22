@@ -15,9 +15,9 @@ we'd like to fix it.
 
 - **Keyboard:** guesses are typed on a real keyboard, or on the on-screen one.
 - **Colour:** the clue colours (green for the right spot, yellow for the wrong spot, grey for not in the word) come from the Okabe-Ito palette, chosen to stay apart with the common kinds of colour blindness.
-- **Used letters on the on-screen keyboard** don't rest on colour alone: keys not tried yet are raised and filled, with a
-  solid edge, and a letter that isn't in the word lies flat with no fill, a dashed edge and a softer letter. Its edge
-  (3:1) and letter (4.5:1) still stand out, since it can still be typed.
+- **Guessed letters on the on-screen keyboard** don't rest on colour alone: every guessed letter is a filled key,
+  raised, with a solid edge, and a letter not guessed yet has no fill and lies flat. Its edge stands out 3:1 against
+  the page, and every key's letter 4.5:1 against what's behind it, in both themes.
 - **Text size:** text is sized in `rem`.
 - **Motion:** the tiles' animations stop when the device asks for less motion.
 - **Time:** there's no time limit.
