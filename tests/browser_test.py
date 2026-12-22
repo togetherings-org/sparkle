@@ -217,7 +217,7 @@ def main():
             # goes home, where Download and the footer are
             for scheme in ("light", "dark"):
                 for size in ("normal", "larger", "largest"):
-                    phone = new_page(390, 760, color_scheme=scheme, is_mobile=True)
+                    phone = new_page(390, 760, color_scheme=scheme, is_mobile=True, has_touch=True)   # a touch screen: pointer coarse
                     phone.add_init_script("localStorage.setItem('edugame:org.togetherings.sparkle:text-size', '%s')" % size)
                     phone.goto(base + "game/")
                     phone.locator("#btn-practice:not([disabled])").click()
