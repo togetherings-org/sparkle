@@ -2,6 +2,7 @@
 
 ## Unreleased (0.2.0)
 
+- The README and the colour notes call Singe Maps by its new name (togetherings-org/plans#19).
 - The icon's dark square has a lighter edge, so it shows on dark pages (Edugame Kit's docs/ICONS.md).
 - **About** (ⓘ in the header) explains the game and credits the word lists.
 - **New clue colours:** green for the right spot and yellow for the wrong spot (grey for not in the word), the

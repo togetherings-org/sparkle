@@ -7,10 +7,10 @@
   --edge: #8a8577;     /* edges of things to press: 3:1 against the page */
   --key: #e3e1db;
   --key-ink: #1f2433;
-  /* Clue colours: the Okabe-Ito green and yellow SINGE uses, which stay easy to tell apart with colour blindness. */
-  --hit: #009E73;      /* right letter, right spot (SINGE: right the first time) */
+  /* Clue colours: the Okabe-Ito green and yellow Singe Maps uses, which stay easy to tell apart with colour blindness. */
+  --hit: #009E73;      /* right letter, right spot (Singe Maps: right the first time) */
   --hit-ink: #000000;
-  --near: #F0E442;     /* in the word, somewhere else (SINGE: right on a later try) */
+  --near: #F0E442;     /* in the word, somewhere else (Singe Maps: right on a later try) */
   --near-ink: #1f2433;
   --near-edge: #857700; /* the yellow's edge, so the tile stands out 3:1 against the light page */
   --miss: #6b6f79;     /* not in the word */
