@@ -110,8 +110,8 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .grid {
   display: grid; gap: .35rem; margin: .8rem auto .4rem; width: 100%;
   grid-template-rows: repeat(var(--rows, 6), 1fr);
-  /* Fit the board in the space left above the keyboard. */
-  max-width: min(100%, calc((100vh - 19rem) * var(--cols, 5) / var(--rows, 6)));
+  /* Fit the board in the space left above the keyboard (and below the kit's header). */
+  max-width: min(100%, calc((100vh - 24rem) * var(--cols, 5) / var(--rows, 6)));
   min-width: 12rem;
 }
 .row { display: grid; grid-template-columns: repeat(var(--cols, 5), 1fr); gap: .35rem; }
