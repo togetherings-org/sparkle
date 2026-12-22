@@ -40,8 +40,6 @@
   "board.name": "Nom",
   "board.you": "{name} (toi)",
 
-  "how_to_play": "Comment jouer",
-  "options": "Options",
   "back_to_games": "Retour aux jeux",
   "back": "Retour",
   "back_label": "Retour au début",
@@ -88,6 +86,5 @@
   "help.points_title": "Points",
   "help.points": "Le mot du jour compte pour le tableau des scores. Tu gagnes 1 point pour avoir joué et, quand tu trouves le mot, 3 points plus 1 point pour chaque essai qui ne t'a pas servi. Trouver en un essai rapporte {max} points. Les points s'additionnent jour après jour : jouer chaque jour compte le plus.",
   "help.languages": "Chaque langue a son mot du jour et son propre tableau des scores. Change de langue dans Options.",
-  "help.practice": "Les mots d'entraînement ne comptent jamais, alors essaie-en autant que tu veux.",
-  "help.done": "Compris"
+  "help.practice": "Les mots d'entraînement ne comptent jamais, alors essaie-en autant que tu veux."
 }

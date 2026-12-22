@@ -51,6 +51,18 @@ body {
 }
 [hidden] { display: none !important; }
 main { max-width: 34rem; margin: 0 auto; padding: .8rem .8rem 1.2rem; }
+/* The page is a column as tall as the screen: the kit's header, then the screen in use, which takes the rest (so the
+   keyboard sits at the bottom whatever the header's height) */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; width: 100%; display: flex; flex-direction: column; }
+/* On a phone, the kit's header keeps to one line, Back and all: a little less space between its parts, the name
+   may shorten (it's on the home screen's logo too), and while playing the icon makes room for Back */
+@media (max-width: 30rem) {
+  .eg-header { gap: .4rem .5rem; padding: .4rem .6rem; }
+  .eg-header .eg-title { font-size: 1.1rem; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .eg-header .eg-buttons { gap: .35rem; }
+  .eg-header:has(.eg-back:not([hidden])) .eg-icon { display: none; }
+}
 h1 { font-size: 1.7rem; margin: .2rem 0 .6rem; }
 h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
 .lead { font-size: 1.1rem; margin: .2rem 0 .8rem; }
@@ -102,16 +114,16 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .board tr.me td { font-weight: 700; background: rgba(245, 183, 0, .15); }
 
 /* Playing */
-#play { display: flex; flex-direction: column; min-height: calc(100vh - 2rem); position: relative; }
-.play-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.play-top .back { min-height: 2.4rem; padding: .3rem .8rem; }
-.mode { margin: 0; text-align: center; font-weight: 600; color: var(--muted); font-size: .95rem; }
+/* The board and keyboard fill what the kit's header leaves of the screen */
+#play { display: flex; flex-direction: column; flex: 1 0 auto; position: relative; }
+/* "Today's word" or "Practice", centred just above the grid */
+.mode { margin: .1rem 0 .5rem; text-align: center; font-weight: 600; color: var(--muted); font-size: .95rem; }
 .mode.scored { color: var(--ink); }
 .grid {
   display: grid; gap: .35rem; margin: .8rem auto .4rem; width: 100%;
   grid-template-rows: repeat(var(--rows, 6), 1fr);
-  /* Fit the board in the space left above the keyboard. */
-  max-width: min(100%, calc((100vh - 19rem) * var(--cols, 5) / var(--rows, 6)));
+  /* Fit the board in the space left above the keyboard (and below the kit's header). */
+  max-width: min(100%, calc((100vh - 27rem) * var(--cols, 5) / var(--rows, 6)));
   min-width: 12rem;
 }
 .row { display: grid; grid-template-columns: repeat(var(--cols, 5), 1fr); gap: .35rem; }
@@ -161,6 +173,9 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* How to play */
 .legend { list-style: none; padding: 0; }
+/* Download and the kit's footer, at the bottom of the home screen */
+.home-get, .home-footer { padding: 0; }
+.home-footer { color: var(--muted); margin-top: 1.5rem; }
 .legend li { display: flex; align-items: center; gap: .7rem; margin: .5rem 0; }
 .legend .t { flex: none; }
 

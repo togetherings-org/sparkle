@@ -2,6 +2,14 @@
 
 ## Unreleased (0.2.0)
 
+- **The kit's header** (Edugame Kit 0.7.0): Sparkle's icon and name, then How to play, About and Options, the same as
+  the other games. How to play holds the rules, with the three coloured example letters, so there's one copy of
+  them; the How to play page and the ? button are gone. Back is in the header while a word is played. Sparkle's own
+  Options button is gone too: Options is ⚙ in the header. The logo stays in the middle of the home screen, and
+  "Today's word" or "Practice" sits just above the grid.
+- **Download and the kit's footer** at the bottom of the home screen: on the website, where to download Sparkle and
+  the page's views; elsewhere, "Made with Edugame Kit". Never under the board.
+- **The website opens straight into the game**, with no front page (old links to play/ still work).
 - **Guessed letters stand out on the keyboard:** every guessed letter (green, yellow or grey) is a filled key,
   raised, with a solid edge; letters not guessed yet have no fill, a solid edge and lie flat. Before, the two were
   nearly the same grey in the dark theme. The keys' grey is a little lighter in the dark theme, so it shows on the page.
