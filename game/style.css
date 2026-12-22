@@ -5,8 +5,6 @@
   --muted: #5e6475;
   --line: #dcd8cf;
   --edge: #8a8577;     /* edges of things to press: 3:1 against the page */
-  --key: #e3e1db;
-  --key-ink: #1f2433;
   /* Clue colours: the Okabe-Ito green and yellow Singe Maps uses, which stay easy to tell apart with colour blindness. */
   --hit: #009E73;      /* right letter, right spot (Singe Maps: right the first time) */
   --hit-ink: #000000;
@@ -15,6 +13,12 @@
   --near-edge: #857700; /* the yellow's edge, so the tile stands out 3:1 against the light page */
   --miss: #6b6f79;     /* not in the word */
   --miss-ink: #ffffff;
+  /* The keyboard's guessed keys: their edges, and their own grey (the same in light, lighter in dark) */
+  --key-hit-edge: #00664a;
+  --key-near-edge: #857700;
+  --key-miss: #6b6f79;
+  --key-miss-edge: #43464e;
+  --key-miss-ink: #ffffff;
   --spark: #f5b700;    /* the sparkles when a word is solved (decoration, not a clue) */
   --focus: #2f6fd6;
   --go: #1f2a44;
@@ -25,15 +29,15 @@
 /* Dark: the Options panel's choice (<html data-theme>), or the device's when there's no choice yet */
 :root[data-theme=dark] {
   --bg: #12151f; --panel: #1b2030; --ink: #eef0f5; --muted: #a7adbd; --line: #313849; --edge: #6b7389;
-  --key: #3a4155; --key-ink: #eef0f5; --miss: #4b5163; --go: #009E73; --go-ink: #000000; --warn: #ff8a80;
-  --near-edge: #F0E442; --focus: #8fb8ff;
+  --miss: #4b5163; --go: #009E73; --go-ink: #000000; --warn: #ff8a80;
+  --near-edge: #F0E442; --focus: #8fb8ff; --key-miss: #6b7389; --key-miss-edge: #454b5c;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --bg: #12151f; --panel: #1b2030; --ink: #eef0f5; --muted: #a7adbd; --line: #313849; --edge: #6b7389;
-    --key: #3a4155; --key-ink: #eef0f5; --miss: #4b5163; --go: #009E73; --go-ink: #000000; --warn: #ff8a80;
-    --near-edge: #F0E442; --focus: #8fb8ff;
+    --miss: #4b5163; --go: #009E73; --go-ink: #000000; --warn: #ff8a80;
+    --near-edge: #F0E442; --focus: #8fb8ff; --key-miss: #6b7389; --key-miss-edge: #454b5c;
     color-scheme: dark;
   }
 }
@@ -127,14 +131,18 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .keyboard { margin-top: auto; padding-top: .4rem; user-select: none; }
 .krow { display: flex; justify-content: center; gap: .3rem; margin: .3rem 0; }
+/* The on-screen keyboard: every guessed letter (green, yellow or grey) is a filled key, raised, with a solid edge.
+   Letters not guessed yet have no fill, a solid edge and lie flat, so the two differ by more than colour. Enter and
+   delete are never guessed, so they look like letters not guessed yet. The keys' grey is their own (--key-miss), a
+   little lighter than the tiles' grey in the dark theme so it stands out from the page. */
 .key {
-  flex: 1 1 0; max-width: 2.8rem; min-height: 3.3rem; padding: 0; border: none; border-radius: .4rem;
-  background: var(--key); color: var(--key-ink); font-weight: 700; text-transform: uppercase; font-size: 1rem;
+  flex: 1 1 0; max-width: 2.8rem; min-height: 3.3rem; padding: 0; border: 2px solid var(--edge); border-radius: .4rem;
+  background: transparent; color: var(--ink); font-weight: 700; text-transform: uppercase; font-size: 1rem;
 }
 .key.wide { max-width: 4.4rem; flex-grow: 1.6; font-size: .8rem; text-transform: none; }
-.key.hit { background: var(--hit); color: var(--hit-ink); }
-.key.near { background: var(--near); color: var(--near-ink); box-shadow: inset 0 0 0 2px var(--near-edge); }
-.key.miss { background: var(--miss); color: var(--miss-ink); }
+.key.hit { background: var(--hit); border-color: var(--key-hit-edge); color: var(--hit-ink); box-shadow: 0 3px 0 var(--key-hit-edge); }
+.key.near { background: var(--near); border-color: var(--key-near-edge); color: var(--near-ink); box-shadow: 0 3px 0 var(--key-near-edge); }
+.key.miss { background: var(--key-miss); border-color: var(--key-miss-edge); color: var(--key-miss-ink); box-shadow: 0 3px 0 var(--key-miss-edge); }
 
 .result {
   background: var(--panel); border: 1px solid var(--line); border-radius: .8rem;
