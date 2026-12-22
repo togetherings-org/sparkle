@@ -257,6 +257,15 @@ def main():
             assert frame.locator(":focus").get_attribute("id") == "typing", "the keyboard goes to the typing field"
             assert frame.locator("#typing").get_attribute("aria-label") == "Type your guess"
             assert frame.locator("#spoken").count() == 0
+            # ? and / open How to play from the typing field, type nothing, and Escape gives the keyboard back to it
+            for key in ("?", "/"):
+                page.keyboard.press(key)
+                how.wait_for()
+                assert frame.locator(":focus").get_attribute("id") != "typing"
+                page.keyboard.press("Escape")
+                how.wait_for(state="hidden")
+                assert frame.locator(":focus").get_attribute("id") == "typing", key
+                assert frame.locator("#typing").input_value() == "", key
             word = secret(page, "en")
             wrong = wrong_words(word, ["crane", "plumb", "fight"], 1)[0]
             page.keyboard.type(wrong[:4])

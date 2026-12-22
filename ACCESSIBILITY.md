@@ -16,10 +16,10 @@ we'd like to fix it.
 ## What Sparkle does
 
 - **Keyboard:** guesses are typed on a real keyboard, or on the on-screen one. The on-screen keyboard is one Tab
-  stop: the arrow keys move between its keys, and Enter or Space presses the key you're on (Enter on a letter types
+  stop after the typing field: once there, the arrow keys move between its keys, and Enter or Space presses the key you're on (Enter on a letter types
   it; the Enter key checks the guess). The keyboard stays on the key you pressed. How to play lists the keys.
 - **Screen readers:** typing goes to a real text field, named "Type your guess", so screen readers pass every letter
-  on instead of taking letters as their own shortcuts. It holds the guess being typed, so it can be read back. It's
+  on instead of taking letters as their own shortcuts. `?` and `/` still open How to play from it. It holds the guess being typed, so it can be read back. It's
   invisible and doesn't open a phone's keyboard. After each guess, each letter's clue is read out ("R right spot"),
   and each tile is named with its letter and clue. At the end, the result, the word and the points are read once,
   after the last guess's clues. Each guessed key on the on-screen keyboard says its clue too ("R, right spot").

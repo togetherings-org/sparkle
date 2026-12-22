@@ -641,9 +641,15 @@
   typing.addEventListener("input", function (e) { if (!e.isComposing) typed(); });
   typing.addEventListener("compositionend", typed);
   typing.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && !e.isComposing) {
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Enter") {
       e.preventDefault();
       press("Enter");
+    } else if (e.key === "?" || e.key === "/") {
+      // The kit leaves keys in a text field alone, so ? and / open How to play from here (the keyboard comes back to
+      // the field when it closes)
+      e.preventDefault();
+      E.openHowToPlay();
     }
   });
 
