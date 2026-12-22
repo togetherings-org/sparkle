@@ -48,6 +48,12 @@
   icon and an icon for phones' home screens, and each release has the icon's sizes in `<game>-<version>-icons.zip` (with a
   wide picture for Kolibri Studio). The Faya Games website now builds again by itself when the game's site is published
   (`secrets: inherit` in `pages.yml`).
+- **Screen readers and the keyboard** (#22): typing goes to an invisible text field, so screen readers pass every
+  letter on (on a computer, they take letters as their own shortcuts anywhere else); it opens no phone keyboard and
+  still takes accented letters. The end of a word (solved or not, or the time up) is read out once, after the last
+  guess's clues: the result, the word and the points. Each guessed key on the on-screen keyboard says its clue ("R,
+  right spot"). The on-screen keyboard is one Tab stop, with the arrow keys moving between its keys; Enter or Space
+  presses the key you're on and the keyboard stays there. How to play lists the keys (#23). Nothing looks different.
 
 ## 0.1.0
 

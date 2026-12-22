@@ -68,6 +68,8 @@ h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
 .lead { font-size: 1.1rem; margin: .2rem 0 .8rem; }
 .note { color: var(--muted); margin: .4rem 0 .8rem; }
 .note.warn { color: var(--warn); }
+/* The typing field (game.js, typeHere): there for the keyboard and screen readers, never seen */
+.typing { position: absolute; left: 0; top: 0; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 button {

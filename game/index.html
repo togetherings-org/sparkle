@@ -67,7 +67,6 @@
       <p class="mode" id="mode"></p>
       <div class="grid" id="grid" role="grid" data-t-attr="aria-label:grid"></div>
       <p class="toast" id="toast" role="status" aria-live="polite"></p>
-      <p class="visually-hidden" id="spoken" aria-live="polite"></p>
 
       <div class="result" id="result" hidden>
         <h2 id="result-title"></h2>
@@ -80,7 +79,10 @@
         </div>
       </div>
 
-      <div class="keyboard" id="keyboard" data-t-attr="aria-label:keyboard.label"></div>
+      <!-- Typing goes here, so screen readers pass every letter on (game.js, typeHere): invisible, and no phone keyboard -->
+      <input class="typing" id="typing" type="text" inputmode="none" autocomplete="off" autocapitalize="off"
+             autocorrect="off" spellcheck="false" aria-describedby="mode" data-t-attr="aria-label:type_guess">
+      <div class="keyboard" id="keyboard" role="group" data-t-attr="aria-label:keyboard.label"></div>
       <div class="sparks" id="sparks" aria-hidden="true"></div>
     </section>
 
