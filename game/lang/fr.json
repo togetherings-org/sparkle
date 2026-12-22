@@ -86,5 +86,13 @@
   "help.points_title": "Points",
   "help.points": "Le mot du jour compte pour le tableau des scores. Tu gagnes 1 point pour avoir joué et, quand tu trouves le mot, 3 points plus 1 point pour chaque essai qui ne t'a pas servi. Trouver en un essai rapporte {max} points. Les points s'additionnent jour après jour : jouer chaque jour compte le plus.",
   "help.languages": "Chaque langue a son mot du jour et son propre tableau des scores. Change de langue dans Options.",
-  "help.practice": "Les mots d'entraînement ne comptent jamais, alors essaie-en autant que tu veux."
+  "help.practice": "Les mots d'entraînement ne comptent jamais, alors essaie-en autant que tu veux.",
+  "type_guess": "Tape ton mot",
+  "keys.title": "Jouer",
+  "keys.k_letters": "A à Z",
+  "keys.t_letters": "Taper une lettre",
+  "keys.t_enter": "Vérifier le mot",
+  "keys.t_arrows": "Se déplacer sur le clavier à l'écran",
+  "keys.k_press": "Espace ou Entrée",
+  "keys.t_press": "Appuyer sur la touche choisie du clavier à l'écran"
 }

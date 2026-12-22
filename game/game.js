@@ -272,6 +272,7 @@
       b.textContent = ch;
     }
     b.dataset.key = ch;
+    b.tabIndex = -1;   // the keyboard is one Tab stop: the arrows move between its keys (see roving() below)
     return b;
   }
 
@@ -290,11 +291,21 @@
       if (i === lines.length - 1) row.appendChild(keyButton("Backspace"));
       kb.appendChild(row);
     });
+    var first = kb.querySelector(".key");
+    if (first) first.tabIndex = 0;
+  }
+
+  /** The on-screen keyboard is one Tab stop: the key the keyboard was last on keeps it, and the arrows move between
+   *  the keys (EduGame.arrowNav, set up once below). */
+  function roving(key) {
+    Array.prototype.forEach.call($("keyboard").querySelectorAll(".key"), function (k) { k.tabIndex = k === key ? 0 : -1; });
   }
 
   function rowEl(i) { return $("grid").children[i]; }
 
   function drawCurrent() {
+    var field = $("typing");
+    if (field.value !== game.current) field.value = game.current;
     var row = rowEl(game.guesses.length);
     if (!row) return;
     for (var i = 0; i < game.secret.length; i++) {
@@ -334,13 +345,36 @@
     Array.prototype.forEach.call(document.querySelectorAll(".key"), function (k) {
       var s = states[k.dataset.key];
       k.className = "key" + (k.classList.contains("wide") ? " wide" : "") + (s ? " " + s : "");
+      // A guessed letter's name says its clue, the same words as the tiles ("R, right spot"); the others are just
+      // the letter. Screen readers read it when the keyboard moves to the key, so it never talks over a guess.
+      if (k.dataset.key.length === 1) {
+        if (s) k.setAttribute("aria-label", k.dataset.key.toUpperCase() + ", " + clue(s));
+        else k.removeAttribute("aria-label");
+      }
     });
   }
 
+  /** Screen readers read each guess's clues. EduGame.say reads lines said together in order, so the ending (end())
+   *  is read right after the last guess's clues, once. */
   function say(word, marks) {
-    $("spoken").textContent = word.toUpperCase() + ": " + marks.map(function (m, i) {
+    E.say(word.toUpperCase() + ": " + marks.map(function (m, i) {
       return word[i].toUpperCase() + " " + clue(m);
-    }).join(", ") + ".";
+    }).join(", ") + ".");
+  }
+
+  /** The ending, for screen readers: the result, the word and the points, as the result shows them. */
+  function sayResult() {
+    E.say([$("result-title").textContent, $("result-word").textContent, $("result-points").textContent]
+      .map(function (s) { return s.replace(/\s+/g, " ").trim(); }).filter(Boolean).join(" "));
+  }
+
+  /** Where typing goes: a real text field (screen readers pass every letter to a text field; outside one, they take
+   *  letters as their own shortcuts). It's invisible and opens no phone keyboard (inputmode="none"); the keyboard
+   *  goes to it when the word starts on a computer, and back to it after a click on an on-screen key. */
+  function typeHere() {
+    var fine = !window.matchMedia || window.matchMedia("(pointer: fine)").matches;
+    if (fine) $("typing").focus({ preventScroll: true });
+    return fine;
   }
 
   function openPlay() {
@@ -356,9 +390,10 @@
     mode.textContent = t(game.mode === "daily" ? "mode.daily" : "mode.practice");
     mode.className = "mode" + (game.mode === "daily" ? " scored" : "");
     toast("");
+    $("typing").maxLength = game.secret.length;
     show("play");
     // The button that started the word is hidden now: let Enter go to the word, not to it.
-    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    if (!typeHere() && document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
 
   function dailyFor(date) {
@@ -458,6 +493,7 @@
       var i = game.guesses.length;
       game.guesses.push(guess);
       game.current = "";
+      $("typing").value = "";
       if (game.mode === "daily") {
         game.rec.g = game.guesses.slice();
         if (!solved && game.guesses.length < game.allowed) persist();
@@ -519,6 +555,7 @@
       var p = L.addPractice(app.save, game.lang, solved);
       persist();
       $("result-points").textContent = t("practice.result", { won: p.won, played: t("practice_words", { n: p.played }) });
+      sayResult();
       return showResult();
     }
 
@@ -529,6 +566,7 @@
     var total = L.stats(app.save, game.key, game.date).points;
     $("result-points").textContent = t("points_today", { points: points(rec.p), total: points(total) });
     $("result-standing").textContent = t("saving");
+    sayResult();
     showResult();
     persist();
     E.finish({ score: rec.p }, { board: game.lang }).then(function (res) {
@@ -557,9 +595,11 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target === $("typing")) return;   // the typing field has its own (below)
     if (e.key === "Enter" || e.key === "Backspace") {
       var focused = document.activeElement;
-      if (e.key === "Enter" && focused && focused.tagName === "BUTTON" && !focused.dataset.key) return; // let Enter press a focused button
+      // Let Enter press a focused button, an on-screen key too: on a letter it types the letter
+      if (e.key === "Enter" && focused && focused.tagName === "BUTTON") return;
       if (!$("play").hidden && game && !game.over) {
         e.preventDefault();
         press(e.key);
@@ -573,9 +613,43 @@
 
   $("keyboard").addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest(".key") : null;
-    if (b) {
-      press(b.dataset.key);
-      b.blur();
+    if (!b) return;
+    press(b.dataset.key);
+    // Pressed with Enter or Space (or a screen reader): the keyboard stays on the key. Tapped or clicked: back to
+    // typing, so Enter on the real keyboard checks the guess.
+    if (e.detail === 0) roving(b);
+    else if (!typeHere()) b.blur();
+  });
+  $("keyboard").addEventListener("focusin", function (e) {
+    if (e.target.classList && e.target.classList.contains("key")) roving(e.target);
+  });
+  E.arrowNav($("keyboard"), ".key");
+
+  // The typing field holds the guess being typed (so screen readers can read it back): letters come in as input,
+  // accents count as the plain letter ("é" types "e"), and Enter checks the guess.
+  var typing = $("typing");
+  function typed() {
+    if (!game || game.over || game.sending || $("play").hidden) { typing.value = game ? game.current : ""; return; }
+    var word = "";
+    typing.value.split("").forEach(function (ch) {
+      var k = L.plain(ch);
+      if (k && /^[a-z]$/.test(k) && word.length < game.secret.length) word += k;
+    });
+    game.current = word;
+    drawCurrent();
+  }
+  typing.addEventListener("input", function (e) { if (!e.isComposing) typed(); });
+  typing.addEventListener("compositionend", typed);
+  typing.addEventListener("keydown", function (e) {
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      press("Enter");
+    } else if (e.key === "?" || e.key === "/") {
+      // The kit leaves keys in a text field alone, so ? and / open How to play from here (the keyboard comes back to
+      // the field when it closes)
+      e.preventDefault();
+      E.openHowToPlay();
     }
   });
 
@@ -585,6 +659,18 @@
   $("btn-home").addEventListener("click", goHome);
   $("btn-exit").addEventListener("click", function () { E.exit(); });
   E.addHowToPlay(fillHowToPlay);
+  // The keys, in How to play under the rules
+  E.addKeys({
+    id: "play", title: "keys.title",
+    keys: [
+      { keys: [], label: "keys.k_letters", does: "keys.t_letters" },
+      { keys: ["Backspace"], does: "delete_letter" },
+      { keys: ["Enter"], does: "keys.t_enter" },
+      { keys: ["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown"], does: "keys.t_arrows" },
+      { keys: [" ", "Enter"], label: "keys.k_press", does: "keys.t_press" },
+      { help: true }
+    ]
+  });
 
   E.on("timeup", function () {
     if (!game || game.mode !== "daily" || game.over) return;
@@ -597,6 +683,7 @@
     $("result-word").textContent = t("time_up.word");
     $("result-points").textContent = t("time_up.points");
     $("result-standing").textContent = "";
+    sayResult();
     showResult();
   });
 

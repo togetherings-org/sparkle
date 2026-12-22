@@ -14,6 +14,8 @@ Kolibri Learn runs the game. It checks that:
   * practice words don't count, and the keyboard fits a phone;
   * the kit's header has How to play (the rules, with an example tile for each clue colour), About and Options, and
     Back while a word is played; on a phone the header, grid and keyboard fit, in both themes and every text size;
+  * with the keyboard and screen readers: typing goes to a real text field (no phone keyboard), the on-screen keys say
+    their clues, the arrows move between them, Enter on a key types it, and the ending is read out once;
   * the page shows no errors.
 """
 import argparse
@@ -215,11 +217,13 @@ def main():
             # goes home, where Download and the footer are
             for scheme in ("light", "dark"):
                 for size in ("normal", "larger", "largest"):
-                    phone = new_page(390, 760, color_scheme=scheme, is_mobile=True)
+                    phone = new_page(390, 760, color_scheme=scheme, is_mobile=True, has_touch=True)   # a touch screen: pointer coarse
                     phone.add_init_script("localStorage.setItem('edugame:org.togetherings.sparkle:text-size', '%s')" % size)
                     phone.goto(base + "game/")
                     phone.locator("#btn-practice:not([disabled])").click()
                     phone.locator("#play:not([hidden])").wait_for()
+                    # A phone's own keyboard stays closed: the typing field doesn't take the keyboard on a touch screen
+                    assert phone.evaluate("document.activeElement.id") != "typing"
                     last = phone.locator(".krow").last.bounding_box()
                     if size == "normal":
                         header = phone.locator(".eg-header").bounding_box()
@@ -235,6 +239,92 @@ def main():
                     if size == "normal":
                         shot(phone, "8-phone-home-%s.png" % scheme)
                     phone.close()
+
+            # 7. The keyboard and screen readers (#22): typing goes to a real text field, the on-screen keys say their
+            # clues, the keyboard is one Tab stop with the arrows moving between keys, Enter on a key types it, and
+            # the ending is read out once, after the last guess's clues
+            page = new_page()
+            frame = open_game(page)
+            frame.locator(".eg-how-button").click()
+            how = frame.locator(".eg-how .eg-card")
+            how.wait_for()
+            for words in ("Type a letter", "Check your guess", "Move around the on-screen keyboard",
+                          "Press the on-screen key you're on"):
+                assert words in how.inner_text(), words
+            frame.locator(".eg-keys-close").click()
+            frame.locator("#btn-daily").click()
+            frame.locator("#play:not([hidden])").wait_for()
+            assert frame.locator(":focus").get_attribute("id") == "typing", "the keyboard goes to the typing field"
+            assert frame.locator("#typing").get_attribute("aria-label") == "Type your guess"
+            assert frame.locator("#spoken").count() == 0
+            # ? and / open How to play from the typing field, type nothing, and Escape gives the keyboard back to it
+            for key in ("?", "/"):
+                page.keyboard.press(key)
+                how.wait_for()
+                assert frame.locator(":focus").get_attribute("id") != "typing"
+                page.keyboard.press("Escape")
+                how.wait_for(state="hidden")
+                assert frame.locator(":focus").get_attribute("id") == "typing", key
+                assert frame.locator("#typing").input_value() == "", key
+            word = secret(page, "en")
+            wrong = wrong_words(word, ["crane", "plumb", "fight"], 1)[0]
+            page.keyboard.type(wrong[:4])
+            page.keyboard.insert_text("\u00e9")                     # an accented letter counts as the plain one
+            assert frame.locator("#typing").input_value() == wrong[:4] + "e"
+            assert "".join(frame.locator(".row").first.locator(".cell").all_inner_texts()).lower() == wrong[:4] + "e"
+            page.keyboard.press("Backspace")
+            page.keyboard.type(wrong[4])
+            assert "".join(frame.locator(".row").first.locator(".cell").all_inner_texts()).lower() == wrong, \
+                "each letter typed once"
+            page.keyboard.press("Enter")
+            revealed(page, frame, 0)
+            spoken = frame.locator(".eg-say[aria-live=polite]")
+            expect(spoken).to_contain_text(wrong.upper() + ":")
+            # The keys say their clues; a letter not guessed is just the letter
+            clues = {"hit": "right spot", "near": "wrong spot", "miss": "not in the word"}
+            for ch in set(wrong):
+                key = frame.locator(".key[data-key='%s']" % ch)
+                state = [c for c in key.get_attribute("class").split() if c in clues][0]
+                assert key.get_attribute("aria-label") == "%s, %s" % (ch.upper(), clues[state]), ch
+            untried = [ch for ch in "abcdefghijklmnopqrstuvwxyz" if ch not in wrong + word][0]
+            assert frame.locator(".key[data-key='%s']" % untried).get_attribute("aria-label") is None
+            # One Tab stop; the arrows move between the keys
+            assert frame.locator(".key[tabindex='0']").count() == 1
+            page.keyboard.press("Tab")
+            assert frame.locator(":focus").get_attribute("data-key") == "q"
+            page.keyboard.press("ArrowRight")
+            assert frame.locator(":focus").get_attribute("data-key") == "w"
+            page.keyboard.press("ArrowDown")
+            down = frame.locator(":focus").get_attribute("data-key")
+            assert down in ("a", "s", "d"), down
+            page.keyboard.press("ArrowUp")
+            assert frame.locator(":focus").get_attribute("data-key") in ("q", "w", "e")
+            for _ in range(3):
+                if frame.locator(":focus").get_attribute("data-key") == "e":
+                    break
+                page.keyboard.press("ArrowRight")
+            assert frame.locator(":focus").get_attribute("data-key") == "e"
+            assert frame.locator(".key[tabindex='0']").get_attribute("data-key") == "e"
+            # Enter on a focused letter types it, and the keyboard stays on the key; so does Space
+            page.keyboard.press("Enter")
+            page.keyboard.press(" ")
+            assert frame.locator(":focus").get_attribute("data-key") == "e", "the keyboard stays on the key"
+            assert "".join(frame.locator(".row").nth(1).locator(".cell").all_inner_texts()).lower() == "ee"
+            assert frame.locator("#typing").input_value() == "ee"
+            shot(page, "9-keyboard-focus.png")
+            page.keyboard.press("Backspace")
+            page.keyboard.press("Backspace")
+            # The answer, typed in the field: the ending is read after the clues, once
+            frame.locator("#typing").focus()
+            page.keyboard.type(word)
+            page.keyboard.press("Enter")
+            frame.locator("#result:not([hidden])").wait_for(timeout=10000)
+            expect(spoken).to_contain_text("The word was")
+            said = spoken.inner_text()
+            assert said.index(word.upper() + ":") < said.index("The word was"), said
+            assert said.count("The word was") == 1 and said.count("today") == 1, said
+            assert frame.locator("#result-title").inner_text() in said, said
+            page.close()
             browser.close()
     finally:
         proc.kill()
