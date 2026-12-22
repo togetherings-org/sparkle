@@ -7,7 +7,7 @@ guess lights up its letters:
 - **Yellow**: the letter is in the word, but in a different spot.
 - **Grey**: the letter is not in the word (or not again).
 
-The green and yellow are the ones [SINGE](https://github.com/togetherings-org/singe) uses for right answers (from the
+The green and yellow are the ones [Singe Maps](https://github.com/togetherings-org/singe) uses for right answers (from the
 Okabe-Ito palette), and they're easy to tell apart for people with the common kinds of colour blindness.
 
 Sparkle is a Scored Game made with [Edugame Kit](https://github.com/togetherings-org/edugame-kit), so the
