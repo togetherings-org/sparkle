@@ -223,7 +223,10 @@ def main():
                     last = phone.locator(".krow").last.bounding_box()
                     if size == "normal":
                         header = phone.locator(".eg-header").bounding_box()
-                        assert header["height"] < 72, ("the header wraps", scheme, header)   # one line, Back and all
+                        parts = phone.evaluate("() => [...document.querySelector('.eg-header').children].map("
+                                               "e => [e.className, Math.round(e.getBoundingClientRect().width), "
+                                               "Math.round(e.getBoundingClientRect().top)])")
+                        assert header["height"] < 72, ("the header wraps", scheme, header, parts)   # one line, Back and all
                         assert last["y"] + last["height"] <= 760, (scheme, size, last)
                     assert phone.evaluate("document.documentElement.scrollWidth") <= 390, (scheme, size)
                     shot(phone, "8-phone-%s-%s.png" % (scheme, size))

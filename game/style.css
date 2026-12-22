@@ -55,11 +55,13 @@ main { max-width: 34rem; margin: 0 auto; padding: .8rem .8rem 1.2rem; }
    keyboard sits at the bottom whatever the header's height) */
 body { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1 0 auto; width: 100%; display: flex; flex-direction: column; }
-/* On a phone, the kit's header keeps to one line, Back and all: a little less space between its parts */
+/* On a phone, the kit's header keeps to one line, Back and all: a little less space between its parts, the name
+   may shorten (it's on the home screen's logo too), and while playing the icon makes room for Back */
 @media (max-width: 30rem) {
   .eg-header { gap: .4rem .5rem; padding: .4rem .6rem; }
-  .eg-header .eg-title { font-size: 1.1rem; }
+  .eg-header .eg-title { font-size: 1.1rem; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .eg-header .eg-buttons { gap: .35rem; }
+  .eg-header:has(.eg-back:not([hidden])) .eg-icon { display: none; }
 }
 h1 { font-size: 1.7rem; margin: .2rem 0 .6rem; }
 h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
