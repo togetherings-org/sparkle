@@ -51,6 +51,16 @@ body {
 }
 [hidden] { display: none !important; }
 main { max-width: 34rem; margin: 0 auto; padding: .8rem .8rem 1.2rem; }
+/* The page is a column as tall as the screen: the kit's header, then the screen in use, which takes the rest (so the
+   keyboard sits at the bottom whatever the header's height) */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; width: 100%; display: flex; flex-direction: column; }
+/* On a phone, the kit's header keeps to one line, Back and all: a little less space between its parts */
+@media (max-width: 30rem) {
+  .eg-header { gap: .4rem .5rem; padding: .4rem .6rem; }
+  .eg-header .eg-title { font-size: 1.1rem; }
+  .eg-header .eg-buttons { gap: .35rem; }
+}
 h1 { font-size: 1.7rem; margin: .2rem 0 .6rem; }
 h2 { font-size: 1.05rem; margin: 0 0 .4rem; }
 .lead { font-size: 1.1rem; margin: .2rem 0 .8rem; }
@@ -102,8 +112,8 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .board tr.me td { font-weight: 700; background: rgba(245, 183, 0, .15); }
 
 /* Playing */
-/* The kit's header is above (about 3.5rem): the board and keyboard fill the rest of the screen */
-#play { display: flex; flex-direction: column; min-height: calc(100vh - 5.5rem); position: relative; }
+/* The board and keyboard fill what the kit's header leaves of the screen */
+#play { display: flex; flex-direction: column; flex: 1 0 auto; position: relative; }
 /* "Today's word" or "Practice", centred just above the grid */
 .mode { margin: .1rem 0 .5rem; text-align: center; font-weight: 600; color: var(--muted); font-size: .95rem; }
 .mode.scored { color: var(--ink); }
