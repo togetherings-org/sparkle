@@ -54,6 +54,7 @@
   guess's clues: the result, the word and the points. Each guessed key on the on-screen keyboard says its clue ("R,
   right spot"). The on-screen keyboard is one Tab stop, with the arrow keys moving between its keys; Enter or Space
   presses the key you're on and the keyboard stays there. How to play lists the keys (#23). Nothing looks different.
+- The website moved to **faya.games** (it was faya.togetherings.org, which still leads there), so links to it changed.
 
 ## 0.1.0
 

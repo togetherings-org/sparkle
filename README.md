@@ -15,7 +15,7 @@ same zip works as a Kolibri HTML5 app, a SCORM 1.2 package for Moodle and other 
 and a RACHEL module. On [Edugame Hub](https://github.com/togetherings-org/edugame-hub) (in Kolibri, or on
 its own) it also gets scoreboards, challenges and coach settings.
 
-**Play it in your browser:** https://faya.togetherings.org/sparkle/ (results stay in your browser).
+**Play it in your browser:** https://faya.games/sparkle/ (results stay in your browser).
 
 ## How it works
 
