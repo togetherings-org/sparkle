@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.2.0)
+## 0.2.0
 
 - **The kit's header** (Edugame Kit 0.7.0): Sparkle's icon and name, then How to play, About and Options, the same as
   the other games. How to play holds the rules, with the three coloured example letters, so there's one copy of
@@ -55,6 +55,8 @@
   right spot"). The on-screen keyboard is one Tab stop, with the arrow keys moving between its keys; Enter or Space
   presses the key you're on and the keyboard stays there. How to play lists the keys (#23). Nothing looks different.
 - The website moved to **faya.games** (it was faya.togetherings.org, which still leads there), so links to it changed.
+- **Edugame Kit 0.8.0** (was 0.7.0): each release also gets a ZIM file of the whole game, for Kiwix.
+- The README starts with the icon beside the name, and links to what's next.
 
 ## 0.1.0
 
