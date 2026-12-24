@@ -1,7 +1,10 @@
-# Sparkle
+# <img src="game/icon.svg" alt="" width="32" height="32"> Sparkle
 
-A word game for learners: guess the hidden word using letter clues, in English or French. Each
-guess lights up its letters:
+Guess the hidden word using letter clues. One new word a day, plus practice words.
+
+**[Play it](https://faya.games/sparkle/)** · [Download Sparkle](https://github.com/togetherings-org/sparkle/releases) · [What's next](https://faya.games/plans/#sparkle)
+
+In English or French, for anyone learning to read and spell. Each guess lights up its letters:
 
 - **Green**: the letter is in the word, in this exact spot.
 - **Yellow**: the letter is in the word, but in a different spot.
@@ -14,8 +17,6 @@ Sparkle is a Scored Game made with [Edugame Kit](https://github.com/togetherings
 same zip works as a Kolibri HTML5 app, a SCORM 1.2 package for Moodle and other learning systems,
 and a RACHEL module. On [Edugame Hub](https://github.com/togetherings-org/edugame-hub) (in Kolibri, or on
 its own) it also gets scoreboards, challenges and coach settings.
-
-**Play it in your browser:** https://faya.togetherings.org/sparkle/ (results stay in your browser).
 
 ## How it works
 
@@ -137,3 +138,7 @@ python3 tools/build_words.py fr fr-src
 
 MIT (see LICENSE). The word lists are made from SCOWL, Grammalecte's dictionary and FrequencyWords;
 see NOTICE.
+
+---
+
+A resource in [Faya Games](https://faya.games/), a project by [Togetherings](https://github.com/togetherings-org).

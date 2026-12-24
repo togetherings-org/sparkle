@@ -1,4 +1,4 @@
-# Publishes Sparkle to GitHub Pages (https://faya.togetherings.org/sparkle/): a front page, and
+# Publishes Sparkle to GitHub Pages (https://faya.games/sparkle/): a front page, and
 # the game to play in the browser, in English and French. The steps are Edugame Kit's (its
 # game-pages.yml workflow), at the kit release named after "@", which Dependabot keeps up to date.
 # Played there, results stay in the visitor's browser and the day comes from their device's clock.
@@ -28,7 +28,7 @@ concurrency:
 jobs:
   pages:
     name: Pages
-    uses: togetherings-org/edugame-kit/.github/workflows/game-pages.yml@v0.7.0
+    uses: togetherings-org/edugame-kit/.github/workflows/game-pages.yml@v0.8.1
     secrets: inherit
     with:
       folder: game
