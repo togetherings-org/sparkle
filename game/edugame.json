@@ -115,5 +115,5 @@
     "Togetherings"
   ],
   "license": "MIT",
-  "catalogue": {"category": "game", "kolibri": {"categories": ["reading_and_writing"], "activities": ["practice"]}, "players": "solo"}
+  "catalogue": {"category": "game", "kolibri": {"categories": ["reading_and_writing"], "activities": ["practice"]}, "themes": ["puzzles"], "players": "solo"}
 }
