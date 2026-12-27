@@ -32,6 +32,8 @@
 - **The version (in `game/edugame.json`) changes only in the first pull request after a release is published** (check
   the latest release first), never again before the next release: a significant update bumps the minor number, a
   smaller one only the patch; later pull requests add to that version's CHANGELOG section.
+- **Pictures** (the icon, the wide ones, and the firefly mascot): docs/PICTURES.md. They're in `game/art/`, out of the zip. The owner
+  approved how they look: show changes first.
 - Tests: `node --test tests/*.test.js`, `python3 tests/browser_test.py` (the kit's test page),
   `python3 tests/games_page_test.py` (needs edugame-hub), `edugame kolibri-test game` (a real
   Kolibri; CI runs it in the Kit job).

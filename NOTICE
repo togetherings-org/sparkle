@@ -38,3 +38,10 @@ and are available under the terms of both of their licences:
 
 Sparkle's changes: words are written without accents, names and the words in tools/words/fr/ are
 left out, and the secret words are put in a fixed shuffled order.
+
+Pictures
+--------
+
+The letters in game/icon.svg, game/art/wide.svg, game/art/wide-tiles.svg, and the fireflies with a tile are shapes drawn
+from the Nunito font, Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), licensed under
+the SIL Open Font License, Version 1.1: https://openfontlicense.org

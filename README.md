@@ -110,6 +110,8 @@ game/                   the game (this folder is what goes in the zip)
   edugame.json          what the game is: scoring, languages, coach settings
   lang/en.json, fr.json every word the game shows
   index.html, style.css
+  icon.svg              the icon
+  art/                  the wide pictures and the firefly (docs/PICTURES.md; not in the zip)
   game.js               screens, EduGame calls
   logic.js              the rules: clues, points, daily words, the save (no page code)
   words/en.json, fr.json  word lists, made by tools/build_words.py
@@ -138,6 +140,9 @@ python3 tools/build_words.py fr fr-src
 
 MIT (see LICENSE). The word lists are made from SCOWL, Grammalecte's dictionary and FrequencyWords;
 see NOTICE.
+
+The firefly began as a drawing made with Google's Gemini for Sparkle, then redrawn as shapes and changed. The letters in the
+pictures are drawn from Nunito, under the [SIL Open Font License 1.1](https://openfontlicense.org).
 
 ---
 
