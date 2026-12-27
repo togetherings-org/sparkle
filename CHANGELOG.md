@@ -7,6 +7,7 @@
   wide picture too, and nine drawings of the firefly for the game to use later (docs/PICTURES.md). They aren't in the game's zip.
 - **Edugame Kit 0.11.2** (was 0.8.1), which can use a wide picture of the game's own. About is tidier, with its credits folded
   under Credits.
+- **The website lists Sparkle as a puzzle** (`"puzzles"` in the manifest's catalogue themes).
 - **The kit's header** (Edugame Kit 0.7.0): Sparkle's icon and name, then How to play, About and Options, the same as
   the other games. How to play holds the rules, with the three coloured example letters, so there's one copy of
   them; the How to play page and the ? button are gone. Back is in the header while a word is played. Sparkle's own
