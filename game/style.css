@@ -78,7 +78,8 @@ button:disabled { opacity: .6; }
 #btn-exit { font: 700 1.1rem/1.25 var(--text); min-height: 48px; padding: 8px 20px; border-radius: 12px; }
 .site { color: var(--on-sky); text-align: center; }
 .site .eg-get { padding: 0; }
-.site .eg-get:not(:empty) { max-width: 38rem; margin: 0 auto 10px; padding: 14px 18px; text-align: start; color: var(--ink); background: var(--card); border: 3px solid var(--line); border-radius: 18px; }
+html[data-look] .site .eg-get:not(:empty), html[data-look] .site .eg-get:not(:empty) * { color: var(--ink); }
+.site .eg-get:not(:empty) { max-width: 38rem; margin: 0 auto 10px; padding: 14px 18px; text-align: start; background: var(--card); border: 3px solid var(--line); border-radius: 18px; }
 
 /* ---------- Tiles ---------- */
 .t, .cell { display: flex; align-items: center; justify-content: center; border-radius: 17%; text-transform: uppercase; font-family: var(--title); line-height: 1; }
