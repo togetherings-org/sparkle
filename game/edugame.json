@@ -8,6 +8,7 @@
     "fr"
   ],
   "icon": "icon.svg",
+  "icon_wide": "art/wide.svg",
   "color": "#007A58",
   "options": {
     "theme": "auto"
@@ -107,6 +108,7 @@
     }
   ],
   "exclude": [
+    "art/*",
     "tests/*"
   ],
   "authors": [
