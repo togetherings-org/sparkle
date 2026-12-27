@@ -8,7 +8,7 @@ we'd like to fix it.
 
 - **Light, dark, and automatic themes**, **text size** (Normal, Larger, and Largest), and **the player's language**,
   in Options (⚙ in the kit's header).
-- **The kit's header:** How to play (?, or the `?` key: the rules, with an example tile for each clue colour), About
+- **The kit's header:** How to play (?, or the `?` key: the rules, with an example tile for each clue colour, and the keys, folded under Keyboard), About
   and Options, each with a name for screen readers, and Back while a word is played.
 - **High contrast** on the kit's panels, in both themes, and panels that keep the keyboard inside while they're
   open (Escape closes them).
@@ -25,10 +25,15 @@ we'd like to fix it.
   after the last guess's clues. Each guessed key on the on-screen keyboard says its clue too ("R, right spot").
 - **Colour:** the clue colours (green for the right spot, yellow for the wrong spot, grey for not in the word) come from the Okabe-Ito palette, chosen to stay apart with the common kinds of colour blindness.
 - **Guessed letters on the on-screen keyboard** don't rest on colour alone: every guessed letter is a filled key,
-  raised, with a solid edge, and a letter not guessed yet has no fill and lies flat. Its edge stands out 3:1 against
-  the page, and every key's letter 4.5:1 against what's behind it, in both themes.
+  raised, with a solid edge, and a letter not guessed yet lies flat. Every key's letter stands out 4.5:1 against what's
+  behind it, in both themes.
 - **Text size:** text is sized in `rem`.
-- **Motion:** the tiles' animations stop when the device asks for less motion.
+- **The firefly and the meadow** are decoration, and screen readers pass over them. What the firefly's light and face show is also in
+  words: the guesses left, why a word isn't taken, and the result. So is the number of lights in the meadow ("Words solved").
+- **Motion:** while playing, the firefly bobs and tilts slightly, and the lights in the meadow fade in and out. All of it, and the
+  tiles' animations, stop when the device asks for less motion.
+- **Sizes:** the whole board and keyboard fit without scrolling on phones from 360 by 560 pixels, upright or on their side, and on
+  computers (checked on GitHub, `tests/screens.py`). With the largest text on a small screen, the page may scroll.
 - **Time:** there's no time limit.
 
 ## Known gaps

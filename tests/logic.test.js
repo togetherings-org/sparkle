@@ -79,48 +79,44 @@ test("daily words: one a day, no repeats, and different for each learner", () =>
   assert.notStrictEqual(L.dailyWord(answers, "2026-11-02", "free", ""), L.dailyWord(answers, "2026-11-02", "c7", ""));
 });
 
-test("English word lists", () => {
+test("English word lists: five letters", () => {
   const data = loadWords("en");
-  for (const n of [4, 5, 6]) {
-    const d = L.dictionary(data, n);
-    assert.ok(d.answers.length > 1000, n + "-letter answers");
-    for (const w of d.answers) {
-      assert.match(w, new RegExp("^[a-z]{" + n + "}$"));
-      assert.ok(d.isWord(w));
-    }
+  assert.deepStrictEqual(Object.keys(data.answers), ["5"]);
+  const d = L.dictionary(data, 5);
+  assert.ok(d.answers.length > 1000);
+  for (const w of d.answers) {
+    assert.match(w, /^[a-z]{5}$/);
+    assert.ok(d.isWord(w));
   }
-  const five = L.dictionary(data, 5);
-  for (const w of ["crane", "about", "zebra", "color"]) assert.ok(five.isWord(w), w);
-  for (const w of ["xqzvb", "shitt"]) assert.ok(!five.isWord(w), w);
-  for (const w of readList("en", "never.txt")) {
-    if (w.length >= 4 && w.length <= 6) assert.ok(!L.dictionary(data, w.length).isWord(w), w + " must not be accepted");
-  }
+  for (const w of ["crane", "about", "zebra", "color"]) assert.ok(d.isWord(w), w);
+  for (const w of ["xqzvb", "shitt"]) assert.ok(!d.isWord(w), w);
+  for (const w of readList("en", "never.txt")) assert.ok(!d.isWord(w), w + " must not be accepted");
 });
 
 test("French word lists: plain letters, every form accepted, accents shown at the end", () => {
   const data = loadWords("fr");
+  assert.deepStrictEqual(Object.keys(data.answers), ["5"]);
   const notAnswers = new Set(readList("fr", "not-answers.txt"));
-  for (const n of [4, 5, 6]) {
-    const d = L.dictionary(data, n);
-    assert.ok(d.answers.length > 400, n + "-letter answers");
-    for (const w of d.answers) {
-      assert.match(w, new RegExp("^[a-z]{" + n + "}$"));
-      assert.ok(d.isWord(w));
-      assert.ok(!notAnswers.has(w), w + " is never the secret word");
-    }
+  const d = L.dictionary(data, 5);
+  assert.ok(d.answers.length > 800);
+  for (const w of d.answers) {
+    assert.match(w, /^[a-z]{5}$/);
+    assert.ok(d.isWord(w));
+    assert.ok(!notAnswers.has(w), w + " is never the secret word");
   }
   // Plurals, feminine forms and verb forms are guesses; accents are typed as plain letters.
-  for (const w of ["chat", "chats", "petite", "mangez", "eleve", "foret", "oeuf", "garcon", "noeud"]) {
-    assert.ok(L.dictionary(data, w.length).isWord(w), w);
-  }
-  for (const w of ["xqzv", "zzzzz", "abcdef"]) assert.ok(!L.dictionary(data, w.length).isWord(w), w);
-  for (const w of readList("fr", "never.txt")) {
-    if (w.length >= 4 && w.length <= 6) assert.ok(!L.dictionary(data, w.length).isWord(w), w + " must not be accepted");
-  }
+  for (const w of ["chats", "verte", "parle", "eleve", "foret", "oeufs", "noeud"]) assert.ok(d.isWord(w), w);
+  for (const w of ["xqzvb", "zzzzz"]) assert.ok(!d.isWord(w), w);
+  for (const w of readList("fr", "never.txt")) assert.ok(!d.isWord(w), w + " must not be accepted");
   assert.strictEqual(L.shown(data, "foret"), "forêt");
-  assert.strictEqual(L.shown(data, "garcon"), "garçon");
-  assert.strictEqual(L.shown(data, "chat"), "chat");
+  assert.strictEqual(L.shown(data, "livre"), "livre");
   assert.strictEqual(L.shown(loadWords("en"), "crane"), "crane");
+});
+
+test("today's words didn't change when words became five letters only", () => {
+  const answers = (lang) => L.dictionary(loadWords(lang), 5).answers;
+  assert.strictEqual(L.dailyWord(answers("en"), "2026-12-27", "free", "amina"), "shrug");
+  assert.strictEqual(L.dailyWord(answers("fr"), "2026-12-27", "free", "amina"), "rayon");
 });
 
 test("typed letters lose their accents", () => {

@@ -16,7 +16,10 @@ Kolibri Learn runs the game. It checks that:
     Back while a word is played; on a phone the header, grid and keyboard fit, in both themes and every text size;
   * with the keyboard and screen readers: typing goes to a real text field (no phone keyboard), the on-screen keys say
     their clues, the arrows move between them, Enter on a key types it, and the ending is read out once;
+  * the meadow has a light for each word solved;
   * the page shows no errors.
+
+How each screen looks and fits is checked by tests/screens.py --check.
 """
 import argparse
 import json
@@ -117,25 +120,32 @@ def main():
             # 1. Today's English word: a wrong guess, a made-up word, then the answer
             page = new_page()
             frame = open_game(page)
-            assert frame.locator("#logo .t").count() == 7
+            assert frame.locator("#logo").get_attribute("aria-label") == "Sparkle"
+            assert frame.locator("#logo img").evaluate("i => i.naturalWidth") > 0
             # The kit's header: the icon and name, then How to play, About and Options; no Back on the home screen
             assert frame.locator(".eg-header .eg-icon").count() == 1
             assert [b.get_attribute("aria-label") for b in frame.locator(".eg-header .eg-buttons button").all()] == \
                 ["How to play", "About", "Options"]
             assert frame.locator(".eg-back").count() == 0
-            assert frame.locator("#home .eg-footer").inner_text().startswith("Made with Edugame Kit.")
+            assert "Edugame Kit" not in frame.locator("body").inner_text(), "that's in About"
             shot(page, "1-home.png")
             # How to play: the rules, with an example tile for each clue colour
             frame.locator(".eg-how-button").click()
             how = frame.locator(".eg-how .eg-card")
             how.wait_for()
-            assert how.locator(".legend .t").all_inner_texts() == ["S", "P", "R"]
+            assert how.locator(".legend .t").all_inner_texts() == ["P", "A", "R"]
+            # The keys are folded away; opening them shows the K that finishes SPARK
+            keys = how.locator("details")
+            assert not keys.locator("dl").is_visible()
+            keys.locator("summary").click()
+            assert keys.locator("dl").is_visible() and keys.locator(".t.hit").inner_text() == "K"
             shot(page, "1-how-to-play.png")
             frame.locator(".eg-keys-close").click()
             frame.locator("#btn-daily").click()
             frame.locator("#play:not([hidden])").wait_for()
             assert frame.locator(".eg-header > .eg-back").inner_text() == "Back"   # Back while a word is played
-            assert frame.locator("#home .eg-footer").is_hidden()                    # no footer under the board
+            assert frame.locator("#mode").inner_text() == "Today's word"
+            assert frame.locator("#left").inner_text() == "6 guesses left"
             word = secret(page, "en")
             assert len(word) == 5, word
             assert frame.locator(".krow").first.locator(".key").first.get_attribute("data-key") == "q", "QWERTY in English"
@@ -167,6 +177,8 @@ def main():
             frame.locator("#st-points:has-text('7')").wait_for()
             assert frame.locator("#btn-daily").is_disabled()
             assert "7 points" in frame.locator("#daily-text").inner_text()
+            assert frame.locator("#st-solved").inner_text() == "1"
+            assert frame.locator("#lights i").count() == 1, "one light in the meadow for each word solved"
 
             # 4. French, chosen in Options: its own word, keyboard, stats and scoreboard
             frame.locator(".eg-options-button").click()
@@ -248,6 +260,7 @@ def main():
             frame.locator(".eg-how-button").click()
             how = frame.locator(".eg-how .eg-card")
             how.wait_for()
+            how.locator("summary").click()
             for words in ("Type a letter", "Check your guess", "Move around the on-screen keyboard",
                           "Press the on-screen key you're on"):
                 assert words in how.inner_text(), words

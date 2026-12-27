@@ -16,7 +16,8 @@
   var $ = function (id) { return document.getElementById(id); };
 
   var REVEAL_MS = 260;
-  var LOGO = ["hit", "near", "hit", "miss", "hit", "hit", "hit"];
+  var LENGTH = 5;          // letters in every word
+  var MOST_LIGHTS = 40;    // in the meadow
 
   var app = {
     info: null,
@@ -25,7 +26,7 @@
     scope: "free",
     who: "",
     lang: "en",
-    settings: { length: 5, guesses: 6, word_mode: "each", practice: true },
+    settings: { guesses: 6, word_mode: "each", practice: true },
     today: L.dateKey(new Date()),
     words: {},        // words/<lang>.json, once loaded
     dicts: {},
@@ -51,6 +52,7 @@
 
   function show(id) {
     ["home", "play"].forEach(function (s) { $(s).hidden = s !== id; });
+    document.body.dataset.screen = id;
     app.lastScreen = id;
     // Back, in the kit's header, while a word is played: home again (a daily word in progress is kept, its
     // guesses are saved, and it can be continued)
@@ -98,18 +100,32 @@
 
   // ---------------------------------------------------------------- home
 
-  function renderLogo() {
-    var logo = $("logo");
-    var name = t("logo");
-    logo.innerHTML = "";
-    logo.setAttribute("aria-label", name);
-    name.split("").forEach(function (ch, i) {
-      var s = document.createElement("span");
-      s.className = "t " + LOGO[i % LOGO.length];
-      s.textContent = ch;
-      s.setAttribute("aria-hidden", "true");
-      logo.appendChild(s);
+  function renderLogo() { $("logo").setAttribute("aria-label", t("logo")); }
+
+  /** The firefly: its face, and how bright its light is (0 to 1): more letters in the right spot, more light. */
+  function bird(face, light) {
+    if (E.look) E.look.face($("mascot"), face);
+    $("bird").dataset.face = face;
+    if (light !== undefined) $("bird").style.setProperty("--light", light);
+  }
+  function lightNow() {
+    var most = 0;
+    game.guesses.forEach(function (g) {
+      most = Math.max(most, L.mark(g, game.secret).filter(function (m) { return m === L.HIT; }).length);
     });
+    return 0.25 + 0.6 * most / game.secret.length;
+  }
+  function guessesLeft() { $("left").textContent = game ? t("left", { n: game.allowed - game.guesses.length }) : ""; }
+
+  /** The meadow has a small light for every word solved (at most MOST_LIGHTS), always in the same places. */
+  function meadow(n) {
+    var box = $("lights"), html = "", i, a, b;
+    for (i = 0; i < Math.min(n, MOST_LIGHTS); i++) {
+      a = (i * 0.61803 + 0.09) % 1; b = (i * 0.41421 + 0.3) % 1;
+      html += '<i style="left:' + (2 + a * 96).toFixed(1) + '%;bottom:' + (12 + b * 78).toFixed(0) + '%;--d:' + (i % 7) * -0.9 + 's;--s:' + (0.7 + (i % 4) * 0.2) + '"></i>';
+    }
+    box.innerHTML = html;
+    $("meadow-note").hidden = !n;
   }
 
   function renderWhere() {
@@ -126,15 +142,36 @@
     $("where").hidden = !bits.length;
   }
 
-  /** How to play, in the kit's panel (? in the header): the goal, the three clue colours with an example letter
+  /** The keys at the end of How to play, folded away like Credits in About: the kit adds them open. */
+  function foldKeys() {
+    var head = document.querySelector(".eg-how .eg-keys-heading"), list = head && head.nextElementSibling;
+    if (!list) return;
+    var box = document.createElement("details"), name = document.createElement("summary");
+    box.className = "eg-credits";
+    name.textContent = head.textContent;
+    head.parentNode.replaceChild(box, head);
+    box.appendChild(name);
+    var k = document.createElement("span");
+    k.className = "t hit";
+    k.textContent = "K";
+    k.setAttribute("aria-hidden", "true");
+    box.appendChild(k);
+    box.appendChild(list);
+  }
+
+  /** How to play, in the kit's panel (? in the header): the firefly, the goal, the three clue colours with an example letter
    *  each, the points and the rest, in the learner's language and for this place's settings. */
   function fillHowToPlay(box) {
+    var pic = document.createElement("img");
+    pic.src = "look/holding.svg";   // it holds the S, and the K is under Keyboard (foldKeys): with P, A, and R, that's SPARK
+    pic.alt = "";
+    pic.className = "help-bird";
+    box.appendChild(pic);
     function p(text) { var el = document.createElement("p"); el.textContent = text; box.appendChild(el); return el; }
-    p(t("help.goal", { length: app.settings.length, guesses: app.settings.guesses }));
-    p(t("help.type"));
+    p(t("help.goal", { guesses: app.settings.guesses }));
     var ul = document.createElement("ul");
     ul.className = "legend";
-    [["hit", "S", "help.hit"], ["near", "P", "help.near"], ["miss", "R", "help.miss"]].forEach(function (c) {
+    [["hit", "P", "help.hit"], ["near", "A", "help.near"], ["miss", "R", "help.miss"]].forEach(function (c) {
       var li = document.createElement("li"), tile = document.createElement("span"), what = document.createElement("span");
       tile.className = "t " + c[0];
       tile.textContent = c[1];
@@ -149,9 +186,9 @@
     var h = document.createElement("h3");
     h.textContent = t("help.points_title");
     box.appendChild(h);
-    p(t("help.points", { max: L.maxPoints(app.settings.guesses) }));
-    p(t("help.languages"));
-    if (app.settings.practice !== false) p(t("help.practice"));
+    p(t("help.points"));
+    p((app.settings.practice !== false ? t("help.practice") + " " : "") + t("help.languages"));
+    setTimeout(foldKeys, 0);
   }
 
   function renderHome() {
@@ -180,10 +217,10 @@
     $("exit-actions").hidden = !(app.info && app.info.canExit);
 
     var st = L.stats(app.save, key, app.today);
+    meadow(st.won);
     $("st-points").textContent = E.number(st.points);
     $("st-played").textContent = E.number(st.played);
-    $("st-solved").textContent = (st.played ? Math.round((100 * st.won) / st.played) : 0) + "%";
-    $("st-streak").textContent = E.number(st.streak);
+    $("st-solved").textContent = E.number(st.won);
 
     var list = $("dist");
     list.innerHTML = "";
@@ -390,6 +427,10 @@
     mode.textContent = t(game.mode === "daily" ? "mode.daily" : "mode.practice");
     mode.className = "mode" + (game.mode === "daily" ? " scored" : "");
     toast("");
+    guessesLeft();
+    bird("waiting", lightNow());
+    $("play").classList.remove("over", "lost");
+    $("play").style.setProperty("--m", game.allowed);
     $("typing").maxLength = game.secret.length;
     show("play");
     // The button that started the word is hidden now: let Enter go to the word, not to it.
@@ -397,7 +438,7 @@
   }
 
   function dailyFor(date) {
-    return L.dailyWord(dict(app.settings.length).answers, date, app.scope,
+    return L.dailyWord(dict(LENGTH).answers, date, app.scope,
       app.settings.word_mode === "same" ? "" : app.who);
   }
 
@@ -415,7 +456,8 @@
       if (date > app.today) app.today = date;
       var rec = app.save.w[key];
       // A word left unfinished is carried on, on the day it was started.
-      var going = rec && !rec.r && rec.g && rec.g.length && rec.w && rec.t;
+      // (Words had 4 or 6 letters in some places before 0.2.0: those start again.)
+      var going = rec && !rec.r && rec.g && rec.g.length && rec.w && rec.w.length === LENGTH && rec.t;
       if (going) date = rec.t;
       if (!going && L.playedOn(app.save, key, date)) {
         return E.abandon().then(function () {
@@ -424,7 +466,7 @@
         });
       }
       var word;
-      if (rec && rec.t === date && !rec.r && rec.w && Array.isArray(rec.g)) {
+      if (rec && rec.t === date && !rec.r && rec.w && rec.w.length === LENGTH && Array.isArray(rec.g)) {
         word = L.unhide(rec.w);
       } else {
         word = dailyFor(date);
@@ -445,7 +487,7 @@
   }
 
   function startPractice() {
-    var d = dict(app.settings.length);
+    var d = dict(LENGTH);
     var word = L.practiceWord(d.answers, [dailyFor(app.today), game && game.secret]);
     game = { mode: "practice", lang: app.lang, secret: word, guesses: [], allowed: app.settings.guesses, dict: d, over: false, busy: false };
     openPlay();
@@ -467,6 +509,8 @@
   }
 
   function shake(text) {
+    bird("wrong");
+    setTimeout(function () { if (game && !game.over) bird("waiting"); }, 1800);
     toast(text, 1800);
     var row = rowEl(game.guesses.length);
     row.classList.remove("shake");
@@ -502,6 +546,8 @@
       if (last) game.over = true;
       paintRow(i, guess, true, function (m) {
         say(guess, m);
+        guessesLeft();
+        bird("waiting", lightNow());
         game.busy = false;
         if (last) end(solved);
       });
@@ -545,6 +591,7 @@
   function end(solved) {
     var used = game.guesses.length;
     if (solved) celebrate();
+    bird(solved ? (used <= 2 ? "won" : "right") : "lost", solved ? 1 : 0);
     var win = E.lines("win");
     $("result-title").textContent = solved ? win[Math.min(used, win.length) - 1] : t("not_this_time");
     showWord();
@@ -580,6 +627,8 @@
   function showResult() {
     $("keyboard").hidden = true;
     $("result").hidden = false;
+    $("play").classList.add("over");
+    $("play").classList.toggle("lost", game.guesses[game.guesses.length - 1] !== game.secret);
     setTimeout(function () {
       if ($("result").scrollIntoView) $("result").scrollIntoView({ block: "nearest", behavior: "smooth" });
     }, 50);
@@ -679,6 +728,7 @@
     game.rec.p = 0;
     L.addResult(app.save, game.key, game.date, false, game.guesses.length, 0);
     persist();
+    bird("lost", 0);
     $("result-title").textContent = t("time_up");
     $("result-word").textContent = t("time_up.word");
     $("result-points").textContent = t("time_up.points");
@@ -705,10 +755,8 @@
 
   function readSettings(s) {
     s = s || {};
-    var length = parseInt(s.length, 10);
     var allowed = parseInt(s.guesses, 10);
     return {
-      length: [4, 5, 6].indexOf(length) >= 0 ? length : 5,
       guesses: allowed === 8 ? 8 : 6,
       word_mode: s.word_mode === "same" ? "same" : "each",
       practice: s.practice !== false

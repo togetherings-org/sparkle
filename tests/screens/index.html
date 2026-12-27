@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkle's screens</title>
+<meta name="claude:search" content="A test page for Sparkle, a word-guessing game with letter clues, set in a firefly's meadow at dusk or at night. Buttons choose which screen to show, the theme, the language, and the size, and the game can be played.">
+<!-- Made ready by tests/screens.py, which puts the built game beside this page. -->
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: #0b1122; color: #f3f0e4; font: 15px/1.3 system-ui, sans-serif; }
+#bar { display: flex; gap: 8px 20px; padding: 8px 14px; overflow-x: auto; flex: none; align-items: center; }
+fieldset { display: flex; gap: 5px; align-items: center; border: 0; margin: 0; padding: 0; flex: none; }
+legend { float: left; margin-right: 7px; padding: 0; color: #b9c3de; }
+button { font: inherit; min-height: 40px; padding: 6px 12px; border-radius: 9px; border: 1.5px solid #5b6a94; background: #1b2542; color: inherit; cursor: pointer; white-space: nowrap; }
+button[aria-pressed=true] { background: #fcc934; border-color: #fcc934; color: #1f1a08; font-weight: 700; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#room { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; }
+iframe { border: 0; width: 100%; height: 100%; display: block; }
+.phone iframe, .small iframe, .side iframe, .tablet iframe { border-radius: 22px; max-height: 100%; }
+.phone iframe { width: 390px; height: 780px; }
+.small iframe { width: 360px; height: 560px; }
+.side iframe { width: 740px; height: 360px; }
+.tablet iframe { width: 768px; height: 1024px; }
+@media (min-width: 761px) { #bar { flex-wrap: wrap; } }
+@media (max-width: 760px) { #size { display: none; } }
+</style>
+</head>
+<body>
+<div id="bar">
+  <fieldset id="show"><legend>Screen</legend></fieldset>
+  <fieldset id="theme"><legend>Theme</legend></fieldset>
+  <fieldset id="lang"><legend>Language</legend></fieldset>
+  <fieldset id="size"><legend>Size</legend></fieldset>
+</div>
+<div id="room"><iframe id="game" title="Sparkle"></iframe></div>
+<script>
+{
+  const options = {
+    show: { home: "Home", new: "New player", scoreboard: "Scoreboard", play: "Playing", wrong: "Not a word", solved: "Solved", quick: "Solved in 2", lost: "Out of guesses", help: "How to play", about: "About" },
+    theme: { light: "Light", dark: "Dark" },
+    lang: { en: "English", fr: "French" },
+    size: { full: "Whole window", phone: "Phone", small: "Small phone", side: "Phone on its side", tablet: "Tablet" }
+  };
+  const now = { show: "home", theme: "light", lang: "en", size: "full" };
+  const room = document.getElementById("room");
+  function draw(again) {
+    for (const k in options) for (const b of document.querySelectorAll("#" + k + " button")) b.setAttribute("aria-pressed", b.dataset.v === now[k]);
+    room.className = now.size;
+    if (!again) return;
+    // A new frame each time, so a screen always starts afresh, even the same one again
+    const old = document.getElementById("game"), frame = document.createElement("iframe");
+    frame.id = "game"; frame.title = "Sparkle";
+    frame.src = `game/index.html#show=${now.show}&theme=${now.theme}&lang=${now.lang}`;
+    old.replaceWith(frame);
+  }
+  for (const k in options) for (const v in options[k]) {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.v = v; b.textContent = options[k][v];
+    b.addEventListener("click", () => { now[k] = v; draw(k !== "size"); });
+    document.getElementById(k).append(b);
+  }
+  draw(true);
+}
+</script>
+</body>
+</html>
