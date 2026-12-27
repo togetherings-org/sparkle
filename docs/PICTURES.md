@@ -38,5 +38,6 @@ The game doesn't show them yet.
 
 - **Tiles** are square with rounded corners, with a slight gradient and a darker edge at the bottom. Their colours are the clues'
   colours in `game/style.css`.
+- **SPARK's clues are for a real word:** SPEAK. S, P, and K are green, A is yellow, and R is grey.
 - **Letters are shapes,** never `<text>`, so they look the same everywhere. They're from Nunito (see NOTICE).
 - The owner approved how these look: show changes before making them.
