@@ -185,7 +185,10 @@ def main():
             assert "Mots en français" in frame.locator("#board-title").inner_text()
             assert frame.locator("#st-points").inner_text() == "7"
             shot(page, "3b-french.png")
-            choose_language(frame, "en")
+            # Wait for this last save: the preview server stores a save for whoever is playing when it arrives, so one
+            # still on its way when Ben takes over would be stored as his.
+            with page.expect_response(lambda r: r.request.method == "POST" and r.url.endswith("/state")):
+                choose_language(frame, "en")
             frame.locator("#btn-daily[disabled]:has-text('Done for today')").wait_for()
             assert frame.locator("#st-points").inner_text() == "7", "English points stay their own"
 
