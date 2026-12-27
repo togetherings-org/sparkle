@@ -10,7 +10,7 @@
   - **The meadow fills with lights:** one for each daily word solved, up to 40.
   - On a computer, or a phone on its side, the board is beside the keyboard, so its tiles are bigger. On a phone held upright, everything
     fits on one screen.
-  - **Fonts:** titles are in the logo's own font (Nunito), and everything else is in Atkinson Hyperlegible Next, made to be easy to read.
+  - **Fonts:** titles, tiles, and the letters on the keys are in the logo's own font (Nunito), and everything else is in Atkinson Hyperlegible Next, made to be easy to read.
   - **A logo for the game** with the firefly's light looping into "le", and a slim one in the header's row while playing.
 - **How to play is shorter**, with the keys folded away under Keyboard. (Its tiles, all together, spell something.)
 - **Every word has five letters and six guesses.** The coach settings for words of 4 or 6 letters and for 8 guesses are gone, so

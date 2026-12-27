@@ -28,7 +28,8 @@ we'd like to fix it.
   raised, with a solid edge, and a letter not guessed yet lies flat. Every key's letter stands out 4.5:1 against what's
   behind it, in both themes.
 - **Text size:** text is sized in `rem`.
-- **Fonts:** everything to read is in Atkinson Hyperlegible Next. The logo's font is only for titles, the tiles, and the results' numbers.
+- **Fonts:** everything to read is in Atkinson Hyperlegible Next. The logo's font is only for titles, the tiles, the same
+  letters on the keys, and the results' numbers.
 - **The firefly and the meadow** are decoration, and screen readers pass over them. What the firefly's light and face show is also in
   words: the guesses left, why a word isn't taken, and the result. So is the number of lights in the meadow ("Words solved").
 - **Motion:** while playing, the firefly bobs and tilts slightly, and the lights in the meadow fade in and out. All of it, and the

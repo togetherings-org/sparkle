@@ -106,8 +106,9 @@ html[data-look] .site .eg-get:not(:empty), html[data-look] .site .eg-get:not(:em
 .mode { color: var(--on-sky); font-size: 1.35rem; line-height: 1.2; margin-bottom: 5px; }
 .keyboard { position: relative; z-index: 1; user-select: none; }
 .krow { display: flex; justify-content: center; }
-.key { flex: 1 1 0; max-width: 3.4rem; padding: 0; border: 2px solid var(--key-edge); border-radius: 9px; background: var(--key); color: var(--key-ink); font: 700 1.2rem/1 var(--text); text-transform: uppercase; cursor: pointer; }
-.key.wide { max-width: 5.4rem; flex-grow: 1.55; font-size: 1rem; text-transform: none; }
+/* The letters are in the tiles' font, since they're the same letters. Enter is a word, so it's in the font for reading, like every other button. */
+.key { flex: 1 1 0; max-width: 3.4rem; padding: 0; border: 2px solid var(--key-edge); border-radius: 9px; background: var(--key); color: var(--key-ink); font: 400 1.25rem/1 var(--title); text-transform: uppercase; cursor: pointer; }
+.key.wide { max-width: 5.4rem; flex-grow: 1.55; font: 700 1rem/1 var(--text); text-transform: none; }
 .key.hit { background: var(--hit); border-color: var(--hit-under); color: var(--hit-ink); box-shadow: 0 3px var(--hit-under); }
 .key.near { background: var(--yellow); border-color: var(--yellow-under); color: var(--yellow-ink); box-shadow: 0 3px var(--yellow-under); }
 .key.miss { background: var(--miss); border-color: var(--miss-under); color: var(--miss-ink); box-shadow: 0 3px var(--miss-under); }
