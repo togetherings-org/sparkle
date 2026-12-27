@@ -10,10 +10,11 @@
   - **The meadow fills with lights:** one for each daily word solved, up to 40.
   - On a computer, or a phone on its side, the board is beside the keyboard, so its tiles are bigger. On a phone held upright, everything
     fits on one screen.
+  - **Fonts:** titles are in the logo's own font (Nunito), and everything else is in Atkinson Hyperlegible Next, made to be easy to read.
   - **A logo for the game** with the firefly's light looping into "le", and a slim one in the header's row while playing.
 - **How to play is shorter**, with the keys folded away under Keyboard. (Its tiles, all together, spell something.)
-- **Every word has five letters.** The coach setting for words of 4 or 6 letters is gone, and those words are out of the lists, so the zip is
-  smaller. The daily words for five letters are the same as before.
+- **Every word has five letters and six guesses.** The coach settings for words of 4 or 6 letters and for 8 guesses are gone, so
+  everyone's points can be compared, and the zip is smaller. The daily words for five letters are the same as before.
 - **Words solved** takes the place of the percentage solved, and **Days in a row is gone:** not everyone has a device, or power, every day.
 - "Made with Edugame Kit" is only in About now. The website still has Download and the page's views at the bottom of the home screen.
 - **A page for trying every screen** (`python3 tests/screens.py`), in both themes and languages and at several sizes. GitHub opens every one of them and

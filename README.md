@@ -43,7 +43,6 @@ end, the word is shown with its accents. The on-screen keyboard is AZERTY.
 
 | Setting | Choices | Default |
 |---|---|---|
-| Guesses for each word | 6 or 8 | 6 |
 | Daily word | A different word for each learner, or the same word for everyone | Different |
 | Allow practice words | yes or no | yes |
 

@@ -86,7 +86,7 @@
         "unit": "score_unit",
         "order": "desc",
         "min": 0,
-        "max": 10,
+        "max": 8,
         "total": "sum"
       },
       {
@@ -106,22 +106,6 @@
     }
   },
   "settings": [
-    {
-      "key": "guesses",
-      "type": "choice",
-      "label": "Guesses for each word",
-      "choices": [
-        {
-          "value": 6,
-          "label": "6"
-        },
-        {
-          "value": 8,
-          "label": "8 (easier)"
-        }
-      ],
-      "default": 6
-    },
     {
       "key": "word_mode",
       "type": "choice",

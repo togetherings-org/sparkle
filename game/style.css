@@ -44,7 +44,7 @@ html[data-look] .eg-header .eg-buttons { margin-inline-start: auto; }
 main { position: relative; flex: 1 0 auto; width: 100%; max-width: 74rem; margin: 0 auto; padding: 4px 20px 20px; display: flex; flex-direction: column; }
 .card { background: var(--card); border: 3px solid var(--line); border-radius: 18px; padding: 16px 18px 18px; }
 .note { color: var(--on-sky); text-align: center; }
-.go, .cards button, .result button { font: 700 1.1rem/1.25 var(--text); min-height: 52px; padding: 10px 20px; border-radius: 12px; }
+html[data-look] .go, .cards button, .result button { font: 700 1.1rem/1.25 var(--text); min-height: 52px; padding: 10px 20px; border-radius: 12px; }
 button:disabled { opacity: .6; }
 .typing { position: absolute; left: 0; top: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -131,7 +131,7 @@ button:focus-visible { outline: 3px solid var(--eg-focus); outline-offset: 2px; 
 .lost .bob, .lost .tilt { animation: none; }   /* out of guesses: it stands on the box, still */
 .bubble { position: relative; z-index: 1; flex: 1; background: var(--card); border: 3px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; justify-content: center; }
 .bubble::before { content: ""; position: absolute; left: -10px; top: 50%; width: 15px; height: 15px; background: var(--card); border: 3px solid var(--line); border-width: 0 0 3px 3px; transform: translateY(-50%) rotate(45deg); }
-.toast, .left { font: 400 1.35rem/1.2 var(--title); }
+.toast, .left { font: 700 1.3rem/1.25 var(--text); }
 .toast:empty, .toast:not(:empty) + .left { display: none; }
 .help-bird { float: right; width: 112px; margin: -6px 0 4px 12px; }
 
@@ -197,7 +197,7 @@ button:focus-visible { outline: 3px solid var(--eg-focus); outline-offset: 2px; 
     --tile: min(108px, calc((42vw - 4 * var(--gap)) / 5), calc((100vh - var(--rest, calc(134px + 3.1rem))) / var(--m, 6))); }
   .mode { font-size: 1.6rem; margin-bottom: 8px; }
   .aside { display: flex; flex-direction: column; justify-content: space-evenly; min-width: 0; padding-bottom: 3vh; }
-  .bird { gap: 34px; padding-inline-start: 18px; } .bubble { padding: 12px 22px; min-height: min(84px, 14vh); } .toast, .left { font-size: 1.7rem; }
+  .bird { gap: 34px; padding-inline-start: 18px; } .bubble { padding: 12px 22px; min-height: min(84px, 14vh); } .left { font-size: 1.6rem; } .toast { font-size: 1.4rem; }
   .krow { gap: 6px; margin: 6px 0; } .key { min-height: max(38px, min(62px, 8.6vh)); }
   #play.over { --bird: min(260px, 33vh); } #play.over .aside { justify-content: center; padding-bottom: 9vh; } #play.over .bird { padding: 0; margin-bottom: 18px; } #play.lost .bird { margin-bottom: -20px; }
   .result { padding: 24px 26px; } .result h2 { font-size: 2.5rem; }

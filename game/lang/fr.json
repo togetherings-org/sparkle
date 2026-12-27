@@ -58,7 +58,7 @@
   "not_a_word": "Ce mot n'est pas dans la liste",
   "welcome_back": "Te revoilà ! Tes essais sont toujours là.",
 
-  "win": ["Génial !", "Ça brille !", "Bravo !", "Bien joué !", "Pas mal !", "Ouf !", "Juste à temps !", "Juste à temps !"],
+  "win": ["Génial !", "Ça brille !", "Bravo !", "Bien joué !", "Pas mal !", "Ouf !"],
   "not_this_time": "Pas cette fois",
   "the_word_was": "Le mot était {word}.",
   "points_today": "+{points} aujourd'hui. Tu as {total} en tout.",

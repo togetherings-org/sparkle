@@ -67,7 +67,7 @@
   "not_a_word": "That word isn't in the word list",
   "welcome_back": "Welcome back! Your guesses are still here.",
 
-  "win": ["Brilliant!", "Sparkling!", "Great job!", "Well done!", "Nice!", "Phew!", "Just in time!", "Just in time!"],
+  "win": ["Brilliant!", "Sparkling!", "Great job!", "Well done!", "Nice!", "Phew!"],
   "not_this_time": "Not this time",
   "the_word_was": "The word was {word}.",
   "points_today": "+{points} today. You have {total} in total.",

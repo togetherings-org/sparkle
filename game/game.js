@@ -17,6 +17,7 @@
 
   var REVEAL_MS = 260;
   var LENGTH = 5;          // letters in every word
+  var GUESSES = 6;         // for every word
   var MOST_LIGHTS = 40;    // in the meadow
 
   var app = {
@@ -26,7 +27,7 @@
     scope: "free",
     who: "",
     lang: "en",
-    settings: { guesses: 6, word_mode: "each", practice: true },
+    settings: { word_mode: "each", practice: true },
     today: L.dateKey(new Date()),
     words: {},        // words/<lang>.json, once loaded
     dicts: {},
@@ -168,7 +169,7 @@
     pic.className = "help-bird";
     box.appendChild(pic);
     function p(text) { var el = document.createElement("p"); el.textContent = text; box.appendChild(el); return el; }
-    p(t("help.goal", { guesses: app.settings.guesses }));
+    p(t("help.goal", { guesses: GUESSES }));
     var ul = document.createElement("ul");
     ul.className = "legend";
     [["hit", "P", "help.hit"], ["near", "A", "help.near"], ["miss", "R", "help.miss"]].forEach(function (c) {
@@ -226,7 +227,7 @@
     list.innerHTML = "";
     var most = Math.max.apply(null, [1].concat(st.dist.filter(Boolean)));
     var todayUsed = rec && rec.t === app.today && rec.r === "won" ? rec.g.length : 0;
-    var rows = Math.max(app.settings.guesses, st.dist.length);
+    var rows = Math.max(GUESSES, st.dist.length);
     for (var i = 0; i < rows; i++) {
       var n = st.dist[i] || 0;
       var li = document.createElement("li");
@@ -456,8 +457,9 @@
       if (date > app.today) app.today = date;
       var rec = app.save.w[key];
       // A word left unfinished is carried on, on the day it was started.
-      // (Words had 4 or 6 letters in some places before 0.2.0: those start again.)
-      var going = rec && !rec.r && rec.g && rec.g.length && rec.w && rec.w.length === LENGTH && rec.t;
+      // (Some places had words of 4 or 6 letters, or 8 guesses, before 0.2.0: those start again.)
+      var fits = rec && rec.w && rec.w.length === LENGTH && (rec.n || GUESSES) === GUESSES;
+      var going = fits && !rec.r && rec.g && rec.g.length && rec.t;
       if (going) date = rec.t;
       if (!going && L.playedOn(app.save, key, date)) {
         return E.abandon().then(function () {
@@ -466,16 +468,16 @@
         });
       }
       var word;
-      if (rec && rec.t === date && !rec.r && rec.w && rec.w.length === LENGTH && Array.isArray(rec.g)) {
+      if (fits && rec.t === date && !rec.r && Array.isArray(rec.g)) {
         word = L.unhide(rec.w);
       } else {
         word = dailyFor(date);
-        rec = app.save.w[key] = { t: date, w: L.hide(word), n: app.settings.guesses, g: [], r: "", p: 0 };
+        rec = app.save.w[key] = { t: date, w: L.hide(word), n: GUESSES, g: [], r: "", p: 0 };
         persist();
       }
       game = {
         mode: "daily", key: key, lang: lang, date: date, rec: rec, secret: word, guesses: rec.g.slice(),
-        allowed: rec.n || app.settings.guesses, dict: dict(word.length), over: false, busy: false
+        allowed: GUESSES, dict: dict(word.length), over: false, busy: false
       };
       openPlay();
       if (game.guesses.length) toast(t("welcome_back"), 2500);
@@ -489,7 +491,7 @@
   function startPractice() {
     var d = dict(LENGTH);
     var word = L.practiceWord(d.answers, [dailyFor(app.today), game && game.secret]);
-    game = { mode: "practice", lang: app.lang, secret: word, guesses: [], allowed: app.settings.guesses, dict: d, over: false, busy: false };
+    game = { mode: "practice", lang: app.lang, secret: word, guesses: [], allowed: GUESSES, dict: d, over: false, busy: false };
     openPlay();
   }
 
@@ -755,9 +757,7 @@
 
   function readSettings(s) {
     s = s || {};
-    var allowed = parseInt(s.guesses, 10);
     return {
-      guesses: allowed === 8 ? 8 : 6,
       word_mode: s.word_mode === "same" ? "same" : "each",
       practice: s.practice !== false
     };
