@@ -32,8 +32,8 @@ jobs:
     with:
       folder: game
       tests: node --test tests/*.test.js
-      # Plays Sparkle in the kit's test page (as Kolibri Learn runs it), in English and French.
-      browser-tests: python tests/browser_test.py --screenshots screenshots
+      # Plays Sparkle in the kit's test page (as Kolibri Learn runs it), in English and French, then opens every screen at every size.
+      browser-tests: python tests/browser_test.py --screenshots screenshots && python tests/screens.py --check --screenshots screenshots/screens
 
   # Plays Sparkle on the Edugame Hub games page: attempts, and a scoreboard for each language.
   # (Sparkle's own test, rather than the kit's "games-page: true", because it checks each language's scoreboard.)

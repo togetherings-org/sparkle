@@ -3,19 +3,81 @@
   "type": "scored",
   "id": "org.togetherings.sparkle",
   "version": "0.2.0",
-  "languages": [
-    "en",
-    "fr"
-  ],
+  "languages": ["en", "fr"],
   "icon": "icon.svg",
   "icon_wide": "art/wide.svg",
-  "color": "#007A58",
-  "options": {
-    "theme": "auto"
+  "color": "#22375f",
+  "fonts": {
+    "text": "atkinson",
+    "credits": ["Nunito (The Nunito Project Authors)"]
   },
-  "content": [
-    "words"
-  ],
+  "look": {
+    "style": "bold",
+    "title_font": {
+      "file": "fonts/title.woff2",
+      "family": "Sparkle title"
+    },
+    "mascot": {
+      "waiting": "art/firefly/smiling.svg",
+      "right": "art/firefly/excited.svg",
+      "wrong": "art/firefly/confused.svg",
+      "won": "art/firefly/cheering.svg",
+      "lost": "art/firefly/worried.svg"
+    },
+    "colors": {
+      "light": {
+        "page": "#22375f",
+        "on_page": "#fff8e1",
+        "ring": "#fcd45c",
+        "paper": "#fbe8c0",
+        "card": "#fbe8c0",
+        "ink": "#1b2440",
+        "title": "#1b2440",
+        "quiet": "#54506a",
+        "edge": "#1b2440",
+        "plain": ["#fff6de", "#f3dba8"],
+        "next": ["#ffe99a", "#fcc934 55%", "#f2a92b"],
+        "on_next": "#1f1a08",
+        "head": ["#304a7c", "#22375f"],
+        "head_edge": "#c9d3ea",
+        "done": ["#dff5ea", "#b9e4d0"],
+        "done_edge": "#00664a",
+        "hover": "#fff0b8",
+        "on_hover": "#1b2440",
+        "tag": "#1b2440",
+        "on_tag": "#fff8e1",
+        "focus": "#1b2440"
+      },
+      "dark": {
+        "page": "#121a30",
+        "on_page": "#fff8e1",
+        "ring": "#fcd45c",
+        "paper": "#1b2542",
+        "card": "#1f2a4b",
+        "ink": "#f3f0e4",
+        "title": "#ffe99a",
+        "quiet": "#c0c8de",
+        "edge": "#8d9bc6",
+        "plain": ["#34457a", "#28365f"],
+        "next": ["#ffe99a", "#fcc934 55%", "#f2a92b"],
+        "on_next": "#1f1a08",
+        "head": ["#2a3863", "#1f2a4b"],
+        "head_edge": "#8d9bc6",
+        "done": ["#17694f", "#0a4131"],
+        "done_edge": "#35c79a",
+        "hover": "#435693",
+        "on_hover": "#ffffff",
+        "tag": "#fff8e1",
+        "on_tag": "#1b2440",
+        "focus": "#ffffff"
+      }
+    }
+  },
+  "options": {
+    "theme": "auto",
+    "footer": false
+  },
+  "content": ["words"],
   "scoring": {
     "fields": [
       {
@@ -24,7 +86,7 @@
         "unit": "score_unit",
         "order": "desc",
         "min": 0,
-        "max": 10,
+        "max": 8,
         "total": "sum"
       },
       {
@@ -33,9 +95,7 @@
         "source": "plays"
       }
     ],
-    "rank_by": [
-      "score"
-    ],
+    "rank_by": ["score"],
     "counts": "total",
     "boards": {
       "label": "board_label",
@@ -46,42 +106,6 @@
     }
   },
   "settings": [
-    {
-      "key": "length",
-      "type": "choice",
-      "label": "Word length",
-      "choices": [
-        {
-          "value": 4,
-          "label": "4 letters (easier)"
-        },
-        {
-          "value": 5,
-          "label": "5 letters"
-        },
-        {
-          "value": 6,
-          "label": "6 letters (harder)"
-        }
-      ],
-      "default": 5
-    },
-    {
-      "key": "guesses",
-      "type": "choice",
-      "label": "Guesses for each word",
-      "choices": [
-        {
-          "value": 6,
-          "label": "6"
-        },
-        {
-          "value": 8,
-          "label": "8 (easier)"
-        }
-      ],
-      "default": 6
-    },
     {
       "key": "word_mode",
       "type": "choice",
@@ -107,13 +131,8 @@
       "default": true
     }
   ],
-  "exclude": [
-    "art/*",
-    "tests/*"
-  ],
-  "authors": [
-    "Togetherings"
-  ],
+  "exclude": ["art/*", "tests/*"],
+  "authors": ["Togetherings"],
   "license": "MIT",
   "catalogue": {"category": "game", "kolibri": {"categories": ["reading_and_writing"], "activities": ["practice"]}, "themes": ["puzzles"], "players": "solo"}
 }

@@ -16,7 +16,7 @@ FrequencyWords list of words used in film subtitles:
     curl -fsSLO https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/fr/fr_50k.txt
     cd .. && python3 tools/build_words.py fr fr-src
 
-Two lists for each word length (4, 5 and 6 letters):
+Every word has five letters (LENGTHS). Two lists:
 
 * answers: words the game can pick as the secret word, without tools/words/<lang>/not-answers.txt
   and tools/words/<lang>/never.txt.
@@ -45,7 +45,7 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-LENGTHS = (4, 5, 6)
+LENGTHS = (5,)
 WORD = re.compile(r"^[a-z]+$")
 FR_MOST_USED = 20000
 

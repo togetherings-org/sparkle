@@ -2,30 +2,43 @@
 
 ## 0.2.0
 
+- **A new look: the firefly's meadow**, at dusk in the light theme and at night in the dark one, using Edugame Kit's bold look. The board is
+  straight on the sky, with tiles and letters like the logo's.
+  - **The firefly plays along.** It says how many guesses are left and why a word isn't taken, and its light gets brighter the more letters
+    are in the right spot. It bobs a little as it flies, and stands still, its light out, when the guesses run out. With "less
+    motion" chosen on the device, it doesn't move.
+  - **The meadow fills with lights:** one for each daily word solved, up to 40.
+  - On a computer, or a phone on its side, the board is beside the keyboard, so its tiles are bigger. On a phone held upright, everything
+    fits on one screen.
+  - **Fonts:** titles, tiles, and the letters on the keys are in the logo's own font (Nunito), and everything else is in Atkinson Hyperlegible Next, made to be easy to read.
+  - **A logo for the game** with the firefly's light looping into "le", and a slim one in the header's row while playing.
+- **How to play is shorter**, with the keys folded away under Keyboard. (Its tiles, all together, spell something.)
+- **Every word has five letters and six guesses.** The coach settings for words of 4 or 6 letters and for 8 guesses are gone, so
+  everyone's points can be compared, and the zip is smaller. The daily words for five letters are the same as before.
+- **Words solved** takes the place of the percentage solved, and **Days in a row is gone:** not everyone has a device, or power, every day.
+- "Made with Edugame Kit" is only in About now. The website still has Download and the page's views at the bottom of the home screen.
+- **A page for trying every screen** (`python3 tests/screens.py`), in both themes and languages and at several sizes. GitHub opens every one of them and
+  checks that it fits.
 - **A firefly for Sparkle.** The new icon is a firefly holding an S tile, and there's a wide picture for Kolibri
   (`game/art/wide.svg`): "Spark" in five tiles, as many as a word has, and "le" written in the firefly's light. There's a second
-  wide picture too, and nine drawings of the firefly for the game to use later (docs/PICTURES.md). They aren't in the game's zip.
+  wide picture too, and nine drawings of the firefly (docs/PICTURES.md).
 - **Edugame Kit 0.11.2** (was 0.8.1), which can use a wide picture of the game's own. About is tidier, with its credits folded
   under Credits.
 - **The website lists Sparkle as a puzzle** (`"puzzles"` in the manifest's catalogue themes).
 - **The kit's header** (Edugame Kit 0.7.0): Sparkle's icon and name, then How to play, About and Options, the same as
   the other games. How to play holds the rules, with the three coloured example letters, so there's one copy of
   them; the How to play page and the ? button are gone. Back is in the header while a word is played. Sparkle's own
-  Options button is gone too: Options is ⚙ in the header. The logo stays in the middle of the home screen, and
-  "Today's word" or "Practice" sits just above the grid.
-- **Download and the kit's footer** at the bottom of the home screen: on the website, where to download Sparkle and
-  the page's views; elsewhere, "Made with Edugame Kit". Never under the board.
+  Options button is gone too: Options is ⚙ in the header. "Today's word" or "Practice" sits just above the grid.
 - **The website opens straight into the game**, with no front page (old links to play/ still work).
 - **Guessed letters stand out on the keyboard:** every guessed letter (green, yellow or grey) is a filled key,
-  raised, with a solid edge; letters not guessed yet have no fill, a solid edge and lie flat. Before, the two were
-  nearly the same grey in the dark theme. The keys' grey is a little lighter in the dark theme, so it shows on the page.
+  raised, with a solid edge; letters not guessed yet are a different colour and lie flat. Before, the two were
+  nearly the same grey in the dark theme.
 - The README and the colour notes call Singe Maps by its new name (togetherings-org/plans#19).
 - **About** (ⓘ in the header) explains the game and credits the word lists.
 - **New clue colours:** green for the right spot and yellow for the wrong spot (grey for not in the word), the
   green and yellow SINGE uses for right answers. They follow the colours most word-game players know, and stay easy
-  to tell apart with colour blindness. Gold and blue meant less on their own. The header's colour (a dark green) matches. Sparkles stay gold.
-- Clearer edges: buttons, and the yellow tiles and keys in the light theme, have edges that stand out against the
-  page. Text grows with the kit's text size choice.
+  to tell apart with colour blindness. Gold and blue meant less on their own. Sparkles stay gold.
+- Text grows with the kit's text size choice.
 - **Made with Edugame Kit** (0.6.0). One zip now works as a Kolibri HTML5 app in a channel (added
   through Kolibri Studio, with scoreboards from Edugame Hub under "Scored Games in Learn"), a SCORM
   1.2 package for Moodle and other learning systems, and a RACHEL module, as well as on the Edugame Hub

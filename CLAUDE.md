@@ -32,8 +32,14 @@
 - **The version (in `game/edugame.json`) changes only in the first pull request after a release is published** (check
   the latest release first), never again before the next release: a significant update bumps the minor number, a
   smaller one only the patch; later pull requests add to that version's CHANGELOG section.
-- **Pictures** (the icon, the wide ones, and the firefly mascot): docs/PICTURES.md. They're in `game/art/`, out of the zip. The owner
+- **Pictures** (the icon, the wide ones, and the firefly mascot): docs/PICTURES.md. The ones the game loads are in `game/look/`, the rest in `game/art/`, out of the zip. The owner
   approved how they look: show changes first.
+- **The look** (the firefly's meadow): colours and the firefly's faces are in `look` in `game/edugame.json`, the rest in `game/style.css`, which has two
+  layouts (tall and wide). Titles, tiles, and the results' numbers are in the logo's font (`--title`), and so are the letters on the keys, because
+  they're the tiles' letters (owner's choice, for Sparkle only). Everything else, buttons too, is in the readable one (`--text`). After changing how anything looks, run `python3 tests/screens.py --check --screenshots DIR` and look at the pictures.
+  To show the owner, `python3 tests/screens.py --out DIR` makes the page of every screen, to publish. Sky and time of day never change during
+  a game: only the firefly's light does.
+- **Words have five letters and six guesses, always** (owner's decision): no other modes. No streaks: not everyone has power or a device every day.
 - Tests: `node --test tests/*.test.js`, `python3 tests/browser_test.py` (the kit's test page),
   `python3 tests/games_page_test.py` (needs edugame-hub), `edugame kolibri-test game` (a real
   Kolibri; CI runs it in the Kit job).

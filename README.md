@@ -43,8 +43,6 @@ end, the word is shown with its accents. The on-screen keyboard is AZERTY.
 
 | Setting | Choices | Default |
 |---|---|---|
-| Word length | 4, 5 or 6 letters | 5 |
-| Guesses for each word | 6 or 8 | 6 |
 | Daily word | A different word for each learner, or the same word for everyone | Different |
 | Allow practice words | yes or no | yes |
 
@@ -68,14 +66,14 @@ daily word reports that day's points, and the scoreboard adds them up.
 
 **English:** the secret words come from about 3,000 core words for learners of English, at the
 most common size of the [English Speller Database](https://github.com/en-wl/wordlist) (SCOWL):
-1,265 four-letter, 1,674 five-letter and 2,184 six-letter words, so no learner sees a word twice for
-over three years. Guesses can be any of about 22,000 words in American, British or Canadian
+1,674 words of five letters, so no learner sees a word twice for
+over four years. Guesses can be any of about 7,000 words in American, British or Canadian
 spelling, except swear words and slurs.
 
 **French:** the secret words are the words of
 [Grammalecte's spelling dictionary](https://grammalecte.net/) among the 20,000 words used most in
-film subtitles ([FrequencyWords](https://github.com/hermitdave/FrequencyWords)): 406 four-letter,
-815 five-letter and 1,012 six-letter words. Guesses can be any of about 25,000 forms of the
+film subtitles ([FrequencyWords](https://github.com/hermitdave/FrequencyWords)): 815 words
+of five letters. Guesses can be any of about 7,000 forms of the
 dictionary's words, except swear words and slurs.
 
 In both languages the secret words leave out swear words, slurs, and words about illness, death,
@@ -111,7 +109,8 @@ game/                   the game (this folder is what goes in the zip)
   lang/en.json, fr.json every word the game shows
   index.html, style.css
   icon.svg              the icon
-  art/                  the wide pictures and the firefly (docs/PICTURES.md; not in the zip)
+  look/, fonts/         the logos in the game, and the titles' font
+  art/                  the wide pictures and the firefly (docs/PICTURES.md)
   game.js               screens, EduGame calls
   logic.js              the rules: clues, points, daily words, the save (no page code)
   words/en.json, fr.json  word lists, made by tools/build_words.py
@@ -119,14 +118,20 @@ game/                   the game (this folder is what goes in the zip)
 tools/build_words.py    rebuilds game/words/<language>.json
 tools/words/<language>/ words that are never allowed, and words never picked as the answer
 tests/                  unit tests (Node), and browser tests (Playwright)
+  screens.py, screens/  a page for trying every screen
 ```
 
 ```bash
 node --test tests/*.test.js           # unit tests
 python3 tests/browser_test.py         # the kit's test page, in English and French
+python3 tests/screens.py --check      # every screen fits, at every size
 python3 tests/games_page_test.py      # the Edugame Hub games page (needs edugame-hub)
 edugame kolibri-test game             # a real Kolibri (needs kolibri)
 ```
+
+**To see a change,** run `python3 tests/screens.py`. It opens a page with a button for each screen (a word in progress, solved, out of
+guesses, How to play ...), both themes, both languages, and several sizes, and the game in it can be played. `--out DIR` puts the page in a
+folder, to publish or share. Nothing done there is saved, and none of it is in the game.
 
 To change the word lists, edit the files in `tools/words/`, then rebuild (`tools/build_words.py`
 says where to get the sources):
@@ -141,8 +146,8 @@ python3 tools/build_words.py fr fr-src
 MIT (see LICENSE). The word lists are made from SCOWL, Grammalecte's dictionary and FrequencyWords;
 see NOTICE.
 
-The firefly began as a drawing made with Google's Gemini for Sparkle, then redrawn as shapes and changed. The letters in the
-pictures are drawn from Nunito, under the [SIL Open Font License 1.1](https://openfontlicense.org).
+The firefly began as a drawing made with Google's Gemini for Sparkle, then redrawn as shapes and changed. The titles, and the letters in the
+pictures, are from [Nunito](https://github.com/googlefonts/nunito), and the other words are in Atkinson Hyperlegible Next, from Edugame Kit. Both are under the [SIL Open Font License 1.1](https://openfontlicense.org).
 
 ---
 
