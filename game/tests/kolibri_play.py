@@ -15,7 +15,7 @@ def first_visit(game):
     game.check(game.wait_for("/\\b(hit|near|miss)\\b/.test(document.querySelector('.row .cell:last-child').className)"),
                "the guess %s lit up" % word)
     game.data["solved"] = game.wait_for("!document.getElementById('result').hidden", timeout=2)
-    game.expect_complete = game.data["solved"]   # only a finished word counts as done
+    game.expect_complete = False       # a word a day: Sparkle never finishes ("completes" in edugame.json)
 
 
 def came_back(game):

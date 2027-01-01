@@ -35,7 +35,7 @@ we'd like to fix it.
 - **Motion:** while playing, the firefly bobs and tilts slightly, and the lights in the meadow fade in and out. All of it, and the
   tiles' animations, stop when the device asks for less motion.
 - **Sizes:** the whole board and keyboard fit without scrolling on phones from 360 by 560 pixels, upright or on their side, and on
-  computers (checked on GitHub, `tests/screens.py`). With the largest text on a small screen, the page may scroll.
+  computers (checked on GitHub, `edugame screens`). With the largest text on a small screen, the page may scroll.
 - **Time:** there's no time limit.
 
 ## Known gaps
