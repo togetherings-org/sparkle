@@ -17,12 +17,13 @@
   everyone's points can be compared, and the zip is smaller. The daily words for five letters are the same as before.
 - **Words solved** takes the place of the percentage solved, and **Days in a row is gone:** not everyone has a device, or power, every day.
 - "Made with Edugame Kit" is only in About now. The website still has Download and the page's views at the bottom of the home screen.
-- **A page for trying every screen** (`python3 tests/screens.py`), in both themes and languages and at several sizes. GitHub opens every one of them and
-  checks that it fits.
+- **A page for trying every screen,** in both themes and languages and at several sizes (Edugame Kit's screens page; the list is `game/tests/screens.js`).
+  It's on the website too, linked from the bottom of the home screen. GitHub opens every screen and checks that it fits.
+- **Sparkle is never "completed" in Kolibri**, since there's a new word every day (`"completes": false`). Before, one finished daily word completed it for good.
 - **A firefly for Sparkle.** The new icon is a firefly holding an S tile, and there's a wide picture for Kolibri
   (`game/art/wide.svg`): "Spark" in five tiles, as many as a word has, and "le" written in the firefly's light. There's a second
   wide picture too, and nine drawings of the firefly (docs/PICTURES.md).
-- **Edugame Kit 0.11.2** (was 0.8.1), which can use a wide picture of the game's own. About is tidier, with its credits folded
+- **Edugame Kit 0.11.3** (was 0.8.1), which can use a wide picture of the game's own. About is tidier, with its credits folded
   under Credits.
 - **The website lists Sparkle as a puzzle** (`"puzzles"` in the manifest's catalogue themes).
 - **The kit's header** (Edugame Kit 0.7.0): Sparkle's icon and name, then How to play, About and Options, the same as

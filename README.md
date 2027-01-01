@@ -118,18 +118,19 @@ game/                   the game (this folder is what goes in the zip)
 tools/build_words.py    rebuilds game/words/<language>.json
 tools/words/<language>/ words that are never allowed, and words never picked as the answer
 tests/                  unit tests (Node), and browser tests (Playwright)
-  screens.py, screens/  a page for trying every screen
+  firefly_test.py       the firefly's flight
 ```
 
 ```bash
 node --test tests/*.test.js           # unit tests
 python3 tests/browser_test.py         # the kit's test page, in English and French
-python3 tests/screens.py --check      # every screen fits, at every size
+edugame screens game --check         # every screen fits, at every size
+python3 tests/firefly_test.py        # the firefly's flight
 python3 tests/games_page_test.py      # the Edugame Hub games page (needs edugame-hub)
 edugame kolibri-test game             # a real Kolibri (needs kolibri)
 ```
 
-**To see a change,** run `python3 tests/screens.py`. It opens a page with a button for each screen (a word in progress, solved, out of
+**To see a change,** run `edugame screens game`. It opens a page with a button for each screen (a word in progress, solved, out of
 guesses, How to play ...), both themes, both languages, and several sizes, and the game in it can be played. `--out DIR` puts the page in a
 folder, to publish or share. Nothing done there is saved, and none of it is in the game.
 

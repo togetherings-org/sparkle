@@ -19,7 +19,7 @@ Kolibri Learn runs the game. It checks that:
   * the meadow has a light for each word solved;
   * the page shows no errors.
 
-How each screen looks and fits is checked by tests/screens.py --check.
+How each screen looks and fits is checked by edugame screens game --check.
 """
 import argparse
 import json
@@ -169,7 +169,7 @@ def main():
             assert "fr" not in rec, rec
             assert len(data.get("cmi.suspend_data", "")) < 1000, len(data["cmi.suspend_data"])
             assert not data.get("cmi.core.score.raw"), data
-            assert data.get("cmi.core.lesson_status") == "passed", data
+            assert data.get("cmi.core.lesson_status") in ("incomplete", "not attempted"), data     # Sparkle never finishes
 
             # 3. Coming back: today's word is done
             page.click("#reload")

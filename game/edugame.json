@@ -7,6 +7,8 @@
   "icon": "icon.svg",
   "icon_wide": "art/wide.svg",
   "color": "#22375f",
+  "completes": false,
+  "pages": { "screens": true },
   "fonts": {
     "text": "atkinson",
     "credits": ["Nunito (The Nunito Project Authors)"]
